@@ -1,14 +1,5 @@
 #include "../build/floppy_description.h"
 
-#ifndef KERNEL_RESIDENT
-    .zero
-
-; Used by both the intro and the game
-_param0 .dsb 2
-_param1 .dsb 2
-_param2 .dsb 2
-#endif
-
     .text
 
 _EndText
