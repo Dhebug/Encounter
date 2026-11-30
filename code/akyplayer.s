@@ -201,6 +201,7 @@ _StartMusic
     
     lda #0
     sta _MusicLoopIndex
+    sta _MusicEvent
 
     lda _param0+0           ; Save the pointer to the music 
     sta ptr_music
@@ -314,6 +315,7 @@ auto_linker_high = *+1
     bne PLY_AKY_LINKERNOTENDSONG      
 
 end_of_song                      
+    sty _MusicEvent                                     ;Y is 1 here: tells the game the song has passed its end
     ;End of the song. Where to loop?
     iny                                                 
     lda (pt2_DT),Y
