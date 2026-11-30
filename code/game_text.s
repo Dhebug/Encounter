@@ -138,7 +138,7 @@ _gTextItemOpenPanel               .byt "un _panneau mural ouvert",0
 _gTextItemSmallHoleInDoor         .byt "un petit _trou dans la porte",0
 _gTextItemFancyStones             .byt "des$_pierres décoratives",0
 _gTextItemSilverKnife             .byt "un$_couteau en argent",0
-_gTextItemMixTape                 .byt "une$_compil sur K7",0
+_gTextItemMixtape                 .byt "une$_compil sur K7",0
 _gTextItemAlsatianDog             .byt "un _chien qui grogne",0
 _gTextItemMeat                    .byt "un$morceau de _viande",0
 _gTextItemBread                   .byt "du$_pain complet",0
@@ -218,7 +218,7 @@ _gTextItemOpenPanel               .byt "et$åpent _panel på veggen",0
 _gTextItemSmallHoleInDoor         .byt "et$lite _hull i døren",0
 _gTextItemFancyStones             .byt "noen$dekorative _steiner",0
 _gTextItemSilverKnife             .byt "en$sølv _kniv",0
-_gTextItemMixTape                 .byt "en$_kassett",0
+_gTextItemMixtape                 .byt "en$_kassett",0
 _gTextItemAlsatianDog             .byt "en$_hund som knurrer",0
 _gTextItemMeat                    .byt "et$stykke _kjøtt",0
 _gTextItemBread                   .byt "noe$grovt _brød",0
@@ -298,7 +298,7 @@ _gTextItemOpenPanel               .byt "an$open _panel on the wall",0
 _gTextItemSmallHoleInDoor         .byt "a$small _hole in the door",0           
 _gTextItemFancyStones             .byt "some$fancy _stones",0                         
 _gTextItemSilverKnife             .byt "a$silver _knife",0                     
-_gTextItemMixTape                 .byt "a$_mixtape",0
+_gTextItemMixtape                 .byt "a$_mixtape",0
 _gTextItemAlsatianDog             .byt "a$_dog growling at you",0        
 _gTextItemMeat                    .byt "a$joint of _meat",0                    
 _gTextItemBread                   .byt "some$brown _bread",0                   
@@ -3609,7 +3609,7 @@ _gInspectItemMappingsArray
     VALUE_MAPPING(e_ITEM_CellarWindow       , _InspectCellarWindow)
     VALUE_MAPPING(e_ITEM_PanicRoomWindow    , _InspectPanicRoomWindow)
     VALUE_MAPPING(e_ITEM_AlarmPanel         , _InspectPanel)
-    VALUE_MAPPING(e_ITEM_MixTape            , _InspectMixTape)
+    VALUE_MAPPING(e_ITEM_Mixtape            , _InspectMixtape)
     VALUE_MAPPING(e_ITEM_HeavySafe          , _InspectSafe)
     VALUE_MAPPING(e_ITEM_Thug               , _InspectThug)
     VALUE_MAPPING(e_ITEM_Newspaper          , _InspectNewspaper)
@@ -5006,22 +5006,22 @@ _InspectFishPond
 .)
 
 
-_InspectMixTape
+_InspectMixtape
 .(
     INCREASE_SCORE(POINTS_INSPECT_MIX_TAPE)
-    GOSUB(_ShowMixTape)
+    GOSUB(_ShowMixtape)
     END_AND_REFRESH
 .)
 
-_TakeMixTape
+_TakeMixtape
 .(
     DO_ONCE(take_mixtape)
-        GOSUB(_ShowMixTape)
+        GOSUB(_ShowMixtape)
     ENDDO(take_mixtape)
     JUMP(_TakeCommon)
 .)
 
-_ShowMixTape
+_ShowMixtape
 .(
     DISPLAY_IMAGE(LOADER_PICTURE_MIXTAPE)
 #ifdef LANGUAGE_FR
@@ -5911,8 +5911,8 @@ _OpenCarDoor
 #else
     SET_ITEM_DESCRIPTION(e_ITEM_CarDoor,"an open car _door")
 #endif
-    IF_TRUE(CHECK_ITEM_LOCATION(e_ITEM_MixTape,e_LOC_NONE),mixtape)                         ; Is the mixtape still not found?
-        SET_ITEM_LOCATION(e_ITEM_MixTape,e_LOC_ABANDONED_CAR)                               ; It's now visible inside the car
+    IF_TRUE(CHECK_ITEM_LOCATION(e_ITEM_Mixtape,e_LOC_NONE),mixtape)                         ; Is the mixtape still not found?
+        SET_ITEM_LOCATION(e_ITEM_Mixtape,e_LOC_ABANDONED_CAR)                               ; It's now visible inside the car
     ENDIF(mixtape)
     END_AND_REFRESH
 .)
@@ -7834,7 +7834,7 @@ _gTakeItemMappingsArray
     VALUE_MAPPING(e_ITEM_ProtectionSuit    , _TakeProtectionSuit)
     VALUE_MAPPING(e_ITEM_Hose              , _TakeHose)
     VALUE_MAPPING(e_ITEM_Net               , _TakeNet)
-    VALUE_MAPPING(e_ITEM_MixTape           , _TakeMixTape)
+    VALUE_MAPPING(e_ITEM_Mixtape           , _TakeMixtape)
     VALUE_MAPPING(e_ITEM_DuneBook          , _TakeDuneBook)
     VALUE_MAPPING(e_ITEM_HandheldGame      , _TakeHandheldGame)
     VALUE_MAPPING(MAPPING_DEFAULT                      , _TakeCommon)     ; Default option

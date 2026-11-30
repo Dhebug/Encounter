@@ -103,7 +103,7 @@ typedef enum
 	e_ITEM_FancyStones			 = 16,         // some fancy stones
 	e_ITEM_SilverKnife  		 = 17,         // a silver knife
 	e_ITEM_Ladder  				 = 18,         // a ladder
-	e_ITEM_MixTape      		 = 19,         // a mix tape
+	e_ITEM_Mixtape      		 = 19,         // a mix tape
 	e_ITEM_Dog  		         = 20,         // a dog
 	e_ITEM_Meat  				 = 21,         // a joint of meat
 	e_ITEM_Bread  				 = 22,         // some brown bread

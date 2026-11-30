@@ -413,7 +413,7 @@
 - Bug Fix: Fixed random audio glitch when quitting the intro before the typewriter sequence  
 - Improvement: Reused the Oric 1 BASIC reboot confirmation prompt for the QUIT command (prevents accidental quits)  
 - Improvement: When searching a generic item, the inspect message is now displayed instead of “nothing special”  
-- Improvement: Taking the MixTape, Handheld Game or Roman now automatically examines them (first time only)  
+- Improvement: Taking the Mixtape, Handheld Game or Roman now automatically examines them (first time only)  
 - Improvement: When using the hose, the player is now clearly informed that something was found  
 - Improvement: Opening the Fridge or Cabinet now shows a “what have we here” message  
 - Improvement: Interacting with clay, adhesive or curtain now gives better feedback  

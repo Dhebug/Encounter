@@ -123,7 +123,7 @@ These are decorative and environmental items that are not part of the main puzzl
 |-|-|-|
 |**a television**|Found in the games room|e_ITEM_Television|
 |**some fancy stones**|Decorative stones in the zen garden|e_ITEM_FancyStones|
-|**a mix tape**|Music cassette tape|e_ITEM_MixTape|
+|**a mix tape**|Music cassette tape|e_ITEM_Mixtape|
 |**a handheld game**|Portable gaming device that requires batteries to play Monkey King|e_ITEM_HandheldGame|
 |**a game console**|Gaming console in the games room|e_ITEM_GameConsole|
 |**an invoice**|Business document found in the study room|e_ITEM_Invoice|
