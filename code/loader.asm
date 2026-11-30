@@ -195,7 +195,7 @@ _LoaderTemporaryStart
     sei                             ; Make sure interrupts are disabled
     cld                             ; Force decimal mode
     
-    cpx #0                          ; If we are on Jasmin, patch all the FDC related values
+    txa                             ; If we are on Jasmin, patch all the FDC related values
     beq end_jasmin_init
     
     ; Important: Most (all?) Oric emulators actually don't properly emulate the Jasmin.
@@ -252,7 +252,7 @@ _LoaderTemporaryStart
 end_jasmin_init	
     ldx #$ff	; Reset the stack pointer
     txs
-    lda #$ff	; Initialize the VIA to known values (code is from Atmos ROM)
+    txa	        ; Initialize the VIA to known values (code is from Atmos ROM)
     sta via_ddra
     lda #$f7
     sta via_ddrb
@@ -283,7 +283,7 @@ end_jasmin_init
 #if * > FLOPPY_LOADER_RESIDENT_ADDRESS
 #error Temporary init section exceeds FLOPPY_LOADER_RESIDENT_ADDRESS
 #endif
-_LoaderBuffer
+_LoaderWiggleRoom
     .dsb FLOPPY_LOADER_RESIDENT_ADDRESS - *
 
 ; -------------------------------------------------------------------------------
