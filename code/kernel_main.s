@@ -72,9 +72,9 @@ _System_InstallIRQ_SimpleVbl
     sta IRQ_Restore_High+1
 
     ;  Set the VIA parameters to get a 200hz IRQ
-    lda #<19966/4
+    lda #<IRQ_TIMER_200HZ
     sta $306
-    lda #>19966/4
+    lda #>IRQ_TIMER_200HZ
     sta $307
 
     ; Install interrupt (this works only if overlay ram is accessible)
