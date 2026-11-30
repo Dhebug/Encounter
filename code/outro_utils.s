@@ -9,7 +9,6 @@ Count1SecondsDown
 Count10SecondsDown
 ; No-op to avoid a linker bug
 _InputArrows
-_PrintInformationMessageAsm
 _DrawArrows
 _gFont12x14
     rts

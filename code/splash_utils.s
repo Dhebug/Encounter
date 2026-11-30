@@ -5,10 +5,6 @@
 
     .text
 
-; No-op to avoid a linker bug
-_PrintInformationMessageAsm
-    rts
-
 
 #ifdef ENABLE_MUSIC
 _JingleMusic            ; All the three channels are used

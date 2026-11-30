@@ -722,38 +722,6 @@ _DrawVerticalLine
 .)
 
 
-; A000-B3FF 5120 bytes of half HIRES (240x128 resolution)
-; Exactly 20*256
-_ClearHiresWindow  
-.(
-  lda #64 ;+1+4
-  ldx #0
-loop
-  sta $a000+256*0,x
-  sta $a000+256*1,x
-  sta $a000+256*2,x
-  sta $a000+256*3,x
-  sta $a000+256*4,x
-  sta $a000+256*5,x
-  sta $a000+256*6,x
-  sta $a000+256*7,x
-  sta $a000+256*8,x
-  sta $a000+256*9,x
-  sta $a000+256*10,x
-  sta $a000+256*11,x
-  sta $a000+256*12,x
-  sta $a000+256*13,x
-  sta $a000+256*14,x
-  sta $a000+256*15,x
-  sta $a000+256*16,x
-  sta $a000+256*17,x
-  sta $a000+256*18,x
-  sta $a000+256*19,x
-  dex
-  bne loop
-  rts
-.)
-
 ; Full Oric display is 240x224
 ; The top graphic window is 240x128
 ; Which leaves us with a 240x96 text area at the bottom (12 lines )
@@ -1388,14 +1356,6 @@ skip_mod
 .)
 
 
-; Bitmap with each possible combination of pixel to mask to draw a vertical line
-_gBitPixelMask
-  .byt %100000
-  .byt %010000
-  .byt %001000
-  .byt %000100
-  .byt %000010
-  .byt %000001
 
 ; Bitmap with each possible left endings - used to draw horizontal segments
 _gBitPixelMaskLeft

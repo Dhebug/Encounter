@@ -196,7 +196,6 @@ done
 
 
 ; No-op to avoid a linker bug
-_PrintInformationMessageAsm
 _DrawArrows
     rts
 

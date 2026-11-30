@@ -1207,22 +1207,6 @@ _ByteStreamCommand_TEXT
     rts
 
 
-; _param0+0/+1=pointer to message
-; Returns len in y and a
-_GetStringLen
-.(
-    ldy #0
-loop    
-    lda (_param0),y
-    beq end_loop2
-    iny
-    jmp loop
-
-end_loop2
-    tya
-    rts
-.)
-
 
 ; Adjust the pointer to the next position (_param0+y+1)
 _Adjust_gStreamNextPtr
@@ -1312,20 +1296,6 @@ end_message
 .)
 
 
-; _param0+0/+1=pointer to message
-_PrintInformationMessageAsm
-.(
-    ; Set the color
-    lda #3
-    sta _param1
-
-    ; Print the message
-    jsr _PrintStatusMessageAsm
-
-    ; Wait a bit after the message is displayed
-    jmp _WaitAfterMessage
-.)
-
 
 ; _param0+0/+1=pointer to message
 _PrintErrorMessageShortAsm
@@ -1410,7 +1380,6 @@ _ByteStreamCommand_INFO_MESSAGE
 ; .byt COMMAND_QUICK_MESSAGE,message,0
 _ByteStreamCommand_QUICK_MESSAGE
 .(
-    ; PrintInformationMessage(gCurrentStream);    // Should probably return the length or pointer to the end of string
     ; _param0+0/+1=pointer to message (stored in gCurrentStream)
     lda _gCurrentStream+0
     sta _param0+0
