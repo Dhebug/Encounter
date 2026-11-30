@@ -173,12 +173,13 @@ _gLoadingMessagesArray
 ;
 ; High score storage for the message of the day
 ;
+    .bss
+    
 _gSaveGameFile            .dsb 8       ; SAVESTRT
 _gSaveGameFileVersion     .dsb 5       ; 1.2.3
 _gHighScores              .dsb 512-8-5 ; 456 bytes of actual score data, padded to 512 bytes for the saving system
 
-
-
+    .text
 
 #ifdef LANGUAGE_FR
 _Text_OptionKeyboard    .byt "Choix du clavier:",0

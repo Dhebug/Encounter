@@ -4,11 +4,13 @@
 #pragma osdk replace_characters_if LANGUAGE_FR : é:{ è:} ê:| à:@ î:i ô:^ ç:c â:[ ù:u û:]
 #pragma osdk replace_characters_if LANGUAGE_NO : æ:{ ø:} å:| Æ:A Ø:O Å:A é:e
 
-_gSaveGameFile            .dsb 8       ; SAVESTRT
+    .bss
+
+_gSaveGameFile           .dsb 8       ; SAVESTRT
 _gSaveGameFileVersion     .dsb 5       ; 1.2.3
 _gHighScores              .dsb 512-8-5 ; 456 bytes of actual score data, padded to 512 bytes for the saving system
 
-
+    .text
 
 ;
 ; Leaderboard
