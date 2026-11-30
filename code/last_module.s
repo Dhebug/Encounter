@@ -1,5 +1,10 @@
 #include "../build/floppy_description.h"
 
+    .zero 
+
+_GameZeroPageEnd     ; Just a label that can be used by modules to know the location of the last of the game zp addresses
+
+
     .text
 
 _EndText
