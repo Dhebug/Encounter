@@ -645,7 +645,7 @@ _ByteStreamCommand_LOAD_MUSIC
     cpx _gCurrentMusicFileIndex
     beq music_already_loaded             ; We only load the music if it's not already the one in memory
     
-    ; Load the requested bitmap
+    ; Load the requested music file
     stx _gCurrentMusicFileIndex
     stx _LoaderEntryIndex
     lda #<_ArkosMusic
