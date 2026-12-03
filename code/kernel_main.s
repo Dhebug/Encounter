@@ -27,7 +27,10 @@ _param2                 .dsb 2
 // to an on-demand library (lib/frame.s) in OSDK 2.0, so the resident kernel must
 // import them explicitly - otherwise the overlays can't resolve their frame
 // prologue/epilogue and the link fails with "Label 'enter'/'leave' not defined".
-#pragma osdk import _memset _memcpy mul16i mul16u enter leave
+// TODO: printf.s calls load_acc1 (a ROM address #defined in fp_rom.inc) but relies on header.s to include it,
+// so the bare-linked kernel would pull header.s in. Proper fix: printf.s and math.s include fp_rom.inc themselves.
+#define load_acc1 $DE7B
+#pragma osdk import _memset _memcpy mul16i mul16u enter leave _sprintf
 
 ; ============================================
 ; Kernel Entry Point
