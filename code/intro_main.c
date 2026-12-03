@@ -59,15 +59,15 @@ extern void CarriageReturn();
 
 #include "intro.h"
 
-char gIntroPage = INTRO_TITLE_PICTURE;
-char gShouldExit = 0;
+unsigned char gIntroPage = INTRO_TITLE_PICTURE;
+unsigned char gShouldExit = 0;
 
 
 
 int gXPos=0;
 int gYPos=0;
-char gStoryShownAlready = 0;
-char gGameStarting = 0;
+unsigned char gStoryShownAlready = 0;
+unsigned char gGameStarting = 0;
 
 
 int gWaitAndFadeMultiplicator = 1;
@@ -338,7 +338,7 @@ int DisplayStory()
 
 int TypeWriterPrintCharacter(const char *message)
 {
-	char car;
+	unsigned char car;
 	char *line = gPrintAddress;
 	while (car = *message++)
 	{

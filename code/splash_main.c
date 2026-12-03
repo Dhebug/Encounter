@@ -18,7 +18,7 @@ extern char JingleMusic[];
 //
 // System testing code
 //
-char gMenuKeyOption;
+unsigned char gMenuKeyOption;
 void HandleSettingsMenu() {}
 #include "system_testing.c"
 #else
@@ -60,11 +60,11 @@ enum
     MENU_JOYSTICK_INTERFACE = 2,
 };
 
-char ShouldQuit = 0;
-char UsedMenu = 0;
-char MenuShouldDraw = 1;
-char gMenuKeyOption = 0;
-char gAudioSelection = AUDIO_SILENT;
+unsigned char ShouldQuit = 0;
+unsigned char UsedMenu = 0;
+unsigned char MenuShouldDraw = 1;
+unsigned char gMenuKeyOption = 0;
+unsigned char gAudioSelection = AUDIO_SILENT;
 int MenuPosition = MENU_KEYBOARD_LAYOUT;
 
 

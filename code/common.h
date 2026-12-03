@@ -16,11 +16,11 @@ extern unsigned char VblCounter;
 
 // Keyboard
 extern char WaitKey();
-extern char ReadKey();
-extern char ReadKeyNoBounce();
+extern unsigned char ReadKey();
+extern unsigned char ReadKeyNoBounce();
 extern void SetKeyboardLayout();    // Apply the content of gKeyboardLayout to the keyboard handler
 
-extern char gKeyboardLayout;        // QWERTY / AZERTY / QWERTZ
+extern unsigned char gKeyboardLayout;   // QWERTY / AZERTY / QWERTZ
 extern unsigned char KeyBank[8]; // .dsb 8   ; The virtual Key Matrix
 
 // Time
@@ -161,7 +161,7 @@ extern union ParamType param2;
 char KeywordCompare(); // Fill param0.ptr=first;param1.ptr=second; first, returns in X
 extern const char* gKeywordString;
 
-extern char gIsHires;
+extern unsigned char gIsHires;
 extern char* gPrintAddress;
 extern unsigned char gPrintWidth;
 extern unsigned char gPrintPos;
@@ -198,9 +198,9 @@ extern const char* gStreamSkipPoint;
 #endif
 
 // settings
-extern char gMusicEnabled;          // 0 or 255
-extern char gSoundEnabled;          // 0 or 255
-extern char gJoystickType;          // See enum in lib.h (0=JOYSTICK_INTERFACE_NOTHING, ijk/pase/telestrat/opel/dktronics)
+extern unsigned char gMusicEnabled;     // 0 or 255
+extern unsigned char gSoundEnabled;     // 0 or 255
+extern unsigned char gJoystickType;     // See enum in lib.h (0=JOYSTICK_INTERFACE_NOTHING, ijk/pase/telestrat/opel/dktronics)
 extern unsigned int gMonkeyKingSlowBestScoreBCD;    // minigame high score (BCD format)
 extern unsigned int gMonkeyKingSlowSessionBest;     // Best score of the player in that session (normal format)
 extern unsigned int gMonkeyKingFastBestScoreBCD;    // minigame high score (BCD format)

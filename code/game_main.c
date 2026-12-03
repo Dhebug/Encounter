@@ -17,19 +17,19 @@ extern char ScenePreLoadScript[];              // Script that runs before the sc
 extern void HandleKeywordHighlight();
 extern void PrintSceneInformation();
 extern void RestoreBubblesFromHires();
-extern char FindActionMapping();
+extern unsigned char FindActionMapping();
 extern void RunAction();
 
 extern action_mapping* gActionMappingPtr;
 
-extern char gActionMenuCount;  // Simple counter to detect if we are in the menu system or not
+extern unsigned char gActionMenuCount;  // Simple counter to detect if we are in the menu system or not
 
 
 
 char ShowingKeyWords = 0;
 char ShouldShowKeyWords = 0;
 
-char OneHourAlarmWarningShown = 0;
+unsigned char OneHourAlarmWarningShown = 0;
 extern char OneHourAlarmWarning[];
 extern char TimeOutGameOver[];
 
