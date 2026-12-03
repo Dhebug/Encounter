@@ -124,7 +124,11 @@ _MusicEvent     .byt 0          ; Value from the event track for the music
 #define PLY_CFG_SoftOnly 1
 #define PLY_CFG_UseEffect_ArpeggioTable 1
 #define PLY_CFG_UseEffect_SetVolume 1
-#define PLY_CFG_UseEffect_VolumeOut = 1  
+#define PLY_CFG_UseEffect_VolumeOut = 1
+
+; music_medley_a/b_playerconfig.asm (only the flags the other songs do not already set)
+#define PLY_CFG_NoSoftNoHard_Noise 1
+#define PLY_CFG_SoftOnly_Noise 1
 
 
 #ifndef PLY_CFG_ConfigurationIsPresent 
