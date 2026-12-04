@@ -170,11 +170,12 @@ typedef enum
 	e_ITEM_DuneBook              = 83,         // a dune book
 	e_ITEM_Towel                 = 84,         // a towel
 	e_ITEM_FabricStrip           = 85,         // a long strip of fabric
+	e_ITEM_TapeDeck              = 86,         // a tape deck
 #ifdef PRODUCT_TYPE_GAME_DEMO
-	e_ITEM_DemoMessage           = 86,         // a demo readme message
-	e_ITEM_COUNT_ 				 = 87,         //  ----- END MARKER - Free until 127, after are action words
+	e_ITEM_DemoMessage           = 87,         // a demo readme message
+	e_ITEM_COUNT_ 				 = 88,         //  ----- END MARKER - Free until 127, after are action words
 #else
-	e_ITEM_COUNT_ 				 = 86,         //  ----- END MARKER - Free until 127, after are action words
+	e_ITEM_COUNT_ 				 = 87,         //  ----- END MARKER - Free until 127, after are action words
 #endif // PRODUCT_TYPE_GAME_DEMO
 	e_ITEM_CURRENT               = e_ITEM_COUNT_    // For the scripting, so the current objects can be accessed from various scripts
 } item_id;

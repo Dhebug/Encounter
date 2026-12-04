@@ -54,6 +54,8 @@ SET TARGET_EXTENSION=.s
 SET PARAMS=-u1 -m0 -f0 -o4;Pattern
 %CONVERT% pattern_6x6_dither_matrix                     :: The 6x6 dither matrix used to do the image cross fades in the game
 %CONVERT% pattern_typewriter_dithering                  :: The dithering pattern used to make the paper out of the typewriter appear darker
+::%CONVERT% tape_spool                                    :: The rotating spool of the mixtape -> moved to the source code as binary .byt statements
+::%CONVERT% tape_direction                                :: The tape direction arrows for the mixtape  -> moved to the source code as binary .byt statements
 
 :: Arrow block (Temp file that needs to be copied in the display.s file)
 SET PARAMS=-u1 -m0 -f0 -o4;ArrowBlockMasks
@@ -235,6 +237,7 @@ SET TARGET_EXTENSION=.hir
 %CONVERT% view_tombstone_fr
 %CONVERT% view_tombstone_no
 %CONVERT% view_colecovision_boot
+%CONVERT% view_tape_deck
 %CONVERT% view_battery
 %CONVERT% view_inside_well
 %CONVERT% view_book_dune

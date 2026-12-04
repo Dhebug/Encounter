@@ -466,6 +466,9 @@ AddDefine LOADER_PICTURE_TOMBSTONE {FileIndex}
 AddFile ..\build\files\view_colecovision_boot.hir
 AddDefine LOADER_PICTURE_COLECOVISION {FileIndex}
 
+AddFile ..\build\files\view_tape_deck.hir
+AddDefine LOADER_PICTURE_TAPE_DECK {FileIndex}
+
 #ifdef PRODUCT_TYPE_GAME_DEMO
 #ifdef LANGUAGE_FR
 AddFile ..\build\files\view_demo_message_fr.hir

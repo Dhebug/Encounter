@@ -198,6 +198,7 @@ _gTextItemBatteries               .byt "un paquet de$_piles SR44",0
 _gTextItemDuneBook                .byt "un$_roman",0
 _gTextItemTowel                   .byt "une$_serviette",0
 _gTextItemFabricStrip             .byt "une$_bande de tissu",0
+_gTextItemTapeDeck                .byt "une$_platine K7",0
 #ifdef PRODUCT_TYPE_GAME_DEMO
 _gTextItemDemoReadMe              .byt "un _message sur le mur",0
 #endif // PRODUCT_TYPE_GAME_DEMO
@@ -278,6 +279,7 @@ _gTextItemBatteries               .byt "en pakke$SR44 _batterier",0
 _gTextItemDuneBook                .byt "en$_roman",0
 _gTextItemTowel                   .byt "et$_håndkle",0
 _gTextItemFabricStrip             .byt "en$lang _stoffremse",0
+_gTextItemTapeDeck                .byt "en$_kassettspiller",0
 #ifdef PRODUCT_TYPE_GAME_DEMO
 _gTextItemDemoReadMe              .byt "en _melding på veggen",0
 #endif // PRODUCT_TYPE_GAME_DEMO
@@ -358,6 +360,7 @@ _gTextItemBatteries               .byt "a pack of$SR44 _batteries",0
 _gTextItemDuneBook                .byt "a$_novel",0
 _gTextItemTowel                   .byt "a$_towel",0
 _gTextItemFabricStrip             .byt "a long$_strip of fabric",0
+_gTextItemTapeDeck                .byt "a$tape _deck",0
 #ifdef PRODUCT_TYPE_GAME_DEMO
 _gTextItemDemoReadMe              .byt "a _message on the wall",0
 #endif // PRODUCT_TYPE_GAME_DEMO
@@ -3648,6 +3651,7 @@ _gInspectItemMappingsArray
     VALUE_MAPPING(e_ITEM_Television         , _InspectTelevision)
     VALUE_MAPPING(e_ITEM_GameConsole        , _InspectGameConsole)
     VALUE_MAPPING(e_ITEM_Oric               , _InspectOricOmputer)
+    VALUE_MAPPING(e_ITEM_TapeDeck           , _InspectTapeDeck)
     VALUE_MAPPING(e_ITEM_SmallKey           , _InspectKey)
     VALUE_MAPPING(e_ITEM_TobaccoTin         , _InspectTin)
     VALUE_MAPPING(e_ITEM_HandWrittenNote    , _InspectHandWrittenNote)
@@ -4097,6 +4101,20 @@ _InspectOricOmputer
     KEYPRESS_MESSAGE("En Oric 1. Splitter ny ser det ut.")
 #else
     KEYPRESS_MESSAGE("An Oric 1. Brand new by the looks.")
+#endif
+    END_AND_REFRESH
+.)
+
+
+_InspectTapeDeck
+.(
+    DISPLAY_IMAGE(LOADER_PICTURE_TAPE_DECK)
+#ifdef LANGUAGE_FR
+    KEYPRESS_MESSAGE("Clairement du haut de gamme.")
+#elif defined(LANGUAGE_NO)
+    KEYPRESS_MESSAGE("Definitivt et førsteklasses anlegg.")
+#else
+    KEYPRESS_MESSAGE("Definitely a high-end product.")
 #endif
     END_AND_REFRESH
 .)

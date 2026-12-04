@@ -110,6 +110,7 @@ _gItems
     ITEM_NORMAL( _gTextItemDuneBook              ,e_LOC_GUESTBEDROOM    ,ITEM_FLAG_VISIBLE_IN_SCENE)                // e_ITEM_DuneBook
     ITEM_NORMAL( _gTextItemTowel                 ,e_LOC_CLASSY_BATHROOM ,ITEM_FLAG_VISIBLE_IN_SCENE)                // e_ITEM_Towel
     ITEM_NORMAL( _gTextItemFabricStrip           ,e_LOC_NONE            ,ITEM_FLAG_DEFAULT)                         // e_ITEM_FabricStrip
+    ITEM_NORMAL( _gTextItemTapeDeck              ,e_LOC_STUDY_ROOM      ,ITEM_FLAG_IMMOVABLE)                       // e_ITEM_TapeDeck
 #ifdef PRODUCT_TYPE_GAME_DEMO
     ITEM_NORMAL( _gTextItemDemoReadMe            ,e_LOC_LARGE_STAIRCASE ,ITEM_FLAG_IMMOVABLE)                       // e_ITEM_DemoReadMe
 #endif // PRODUCT_TYPE_GAME_DEMO

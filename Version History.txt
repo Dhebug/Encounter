@@ -440,3 +440,6 @@
 - Bug Fix: The book in the library had some visual glitch introduced in version 1.4.0 when the new items were added
 - Internal: Updated the loader system to use direct linkage (imported from Cybernova)
 - Internal: The project has been adapted to use the OSDK 2.0 toolchain
+
+x.x.x
+- Improvement: There is now a tape deck in the house
