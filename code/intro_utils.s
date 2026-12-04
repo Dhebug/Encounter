@@ -126,7 +126,11 @@ no_high_dec
     lda _gGameStarting
     bne loop                    ; Don't show hint when game is starting
 
-    ; Save gPrintAddress, set up and print the hint
+    ; Save the frame counter and gPrintAddress, set up and print the hint
+    lda _param0+0
+    pha
+    lda _param0+1
+    pha
     lda _gPrintAddress+0
     pha
     lda _gPrintAddress+1
@@ -146,11 +150,15 @@ no_high_dec
     lda #0
     sta _gPrintPos
     jsr _PrintStringInternal
-    ; Restore gPrintAddress
+    ; Restore gPrintAddress and the frame counter
     pla
     sta _gPrintAddress+1
     pla
     sta _gPrintAddress+0
+    pla
+    sta _param0+1
+    pla
+    sta _param0+0
     jmp loop
 .)
 
