@@ -270,6 +270,12 @@ SET EXPORT_ADDRESS=0xe940
 %CONVERT% music_game_over_good you_won_music 2000
 %CONVERT% music_game_over_bad game_over_music 2000
 
+:: Works
+SET EXPORT_ADDRESS=0xc500
+:: 0xc500 = _MusicTrackBuffer in mixtape_main.s (_Mixtape+1280): change both together
+%CONVERT% music_medley_a music_medley_a 6700 
+%CONVERT% music_medley_b music_medley_b 6400 
+
 SET EXPORT_ADDRESS=0xdf40
 %CONVERT% music_typewriter intro_music_typewriter 2000
 

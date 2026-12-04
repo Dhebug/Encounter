@@ -62,7 +62,7 @@ WriteSector ..\build\files\sector_sedoric_directory.o   ; DIR sector 1 with 4 mo
 ;
 SetPosition 0 4
 WriteLoader ..\build\files\loader.o $fb00 			; Sector 4 - Sets FLOPPY_LOADER_ADDRESS : This is the address where the loader actually loads (including init code that can be overwritten later)
-AddDefine FLOPPY_LOADER_RESIDENT_ADDRESS $FBA0      ; This is the address of where the resident part of the loader starts: This one should not be overwritten
+AddDefine FLOPPY_LOADER_RESIDENT_ADDRESS $FB94      ; This is the address of where the resident part of the loader starts: This one should not be overwritten
 
 ;
 ; From now on we compress data (The loader should not be compressed)
@@ -579,6 +579,15 @@ AddDefine LOADER_MUSIC_GAME_OVER_SIZE {FileSize}
 AddFile ..\build\files\intro_music_typewriter.mus ; About 921 bytes
 AddDefine LOADER_MUSIC_TYPEWRITER {FileIndex}
 AddDefine LOADER_MUSIC_TYPEWRITER_SIZE {FileSize}
+
+AddFile ..\build\files\music_medley_a.mus           ; About xxx bytes
+AddDefine LOADER_MUSIC_MEDLEY_A {FileIndex}
+AddDefine LOADER_MUSIC_MEDLEY_A_SIZE {FileSize}
+
+AddFile ..\build\files\music_medley_b.mus           ; About xxx bytes
+AddDefine LOADER_MUSIC_MEDLEY_B {FileIndex}
+AddDefine LOADER_MUSIC_MEDLEY_B_SIZE {FileSize}
+
 
 ;
 ; Mini games
