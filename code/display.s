@@ -106,6 +106,7 @@ skip
 .)
 
 
+#ifdef MODULE_GAME
 ; Straight rectangle copy from gDrawSourceAddress to gDrawAddress.
 ; No alpha masking — every byte is copied verbatim.
 ; Uses gDrawWidth, gDrawHeight, gSourceStride. Target stride is 40.
@@ -161,6 +162,7 @@ skip
 
   rts
 .)
+#endif
 
 
 _TableMask
@@ -549,7 +551,6 @@ next_pair
 end_kerning
   rts
   .)
-#endif
 
 _DrawFilledRectangle
 .(
@@ -737,6 +738,7 @@ loop
   bne loop
   rts
 .)
+#endif
 
 
 _AddFancyImageFrame
@@ -1302,7 +1304,6 @@ loop_scroll_inner
 
   rts
 .)
-#endif
 
 ; Generate the 16bit table with y*40 values
 ; This is used to access any specific scanline in the back buffer (or screen) without any multiplication
@@ -1470,6 +1471,7 @@ _gFont12x14Kerning
   .byt "tt",1
 #endif
   .byt 0           ; End of table
+#endif
 
 
 ; 16 block of 6x6 pixels arranged vertically, 6x96 pixels bitmap
