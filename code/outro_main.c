@@ -16,7 +16,7 @@ extern unsigned char TypewriterMusic[LOADER_MUSIC_TYPEWRITER_SIZE];
 void PrintKeyboardMenu()
 {
     char selectedOption=0;
-    char capsLock = 0;
+    unsigned char capsLock = 0;
 
     // Clean the window
     memset((char*)0xbb80+40*18+1,32,39);
@@ -28,20 +28,20 @@ void PrintKeyboardMenu()
 
     while (1)
     {
-        char car;
+        unsigned char car;
         char i,j;
         char* scanline = (char*)0xbb80+40*18+1;
-        char shifted=(((KeyBank[4]|KeyBank[7])&16)<<1)^capsLock;  // The two shift keys are on the same column
-        char option=0;
-        char letter = 'A'+shifted;
-        char selectedLetter = 0;
+        unsigned char shifted=(((KeyBank[4]|KeyBank[7])&16)<<1)^capsLock;  // The two shift keys are on the same column
+        unsigned char option=0;
+        unsigned char letter = 'A'+shifted;
+        unsigned char selectedLetter = 0;
     
         for (j=0;j<3;j++)
         {
             for (i=0;i<11;i++)
             {
                 char* pos=scanline+i*3;
-                char car = 0;
+                unsigned char car = 0;
 
                 if (i<9)
                 {
@@ -73,7 +73,7 @@ void PrintKeyboardMenu()
 #else                    
                     const char* strings[] = {"CAPS", "ERASE", "ENTER"};
 #endif                    
-                    const char codes[] = { KEY_FUNCT, KEY_DEL, KEY_RETURN};
+                    const unsigned char codes[] = { KEY_FUNCT, KEY_DEL, KEY_RETURN};
                     car = codes[j];
                     PrintStringAt(strings[j] ,pos+1);
                 }
@@ -179,7 +179,7 @@ void SaveScoreFile()
 typedef struct 
 {
     int bonus_value;
-    char character_offset;
+    unsigned char character_offset;
 } TimeBonusInfo;
 
 // "1:59:39"
@@ -195,7 +195,7 @@ TimeBonusInfo TimeBonusInfoTable[]=
 };
 
 char* ptrTimeString=(char*)0xbb80+16*40+31;
-char flip=0;
+unsigned char flip=0;
 
 void PlayFlipClick()
 {
@@ -225,7 +225,7 @@ void ApplyTimeBonus()
         // Add the time as bonus points (half a point per remaining second)
         do
         {
-            char offset=timeBonusInfoPtr->character_offset;
+            unsigned char offset=timeBonusInfoPtr->character_offset;
             if (ptrTimeString[offset]>'0')
             {
                 ptrTimeString[offset]--;
