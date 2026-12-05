@@ -2477,7 +2477,5 @@ _BssEndClear_
 
 #if DISPLAYINFO=1
 #print Remaining space before loader = (FLOPPY_LOADER_RESIDENT_ADDRESS - *)
-#if ( * > FLOPPY_LOADER_RESIDENT_ADDRESS )
-#error - Monkey King data exceeds loader resident area
 #endif
-#endif
+.assert * <= FLOPPY_LOADER_RESIDENT_ADDRESS, "Monkey King data exceeds loader resident area"
