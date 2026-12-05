@@ -171,10 +171,7 @@ WORDS ProcessAnswer()
         }
 
         // Continue, clear the prompt
-        if (gTextAskInput[0])
-        {
-            gTextAskInput[0]=0;
-        }
+        gTextAskInput[0]=0;
     }
 
     return e_WORD_CONTINUE;

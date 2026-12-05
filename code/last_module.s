@@ -220,15 +220,12 @@ _free_to_use_overlay
 
 // Check that module overlay data does not overlap the loader's resident section
 #ifdef FLOPPY_LOADER_RESIDENT_ADDRESS
-#if _free_to_use_overlay > FLOPPY_LOADER_RESIDENT_ADDRESS
-#error - Module overlay data exceeds FLOPPY_LOADER_RESIDENT_ADDRESS and will overwrite the loader
-#endif
+.assert _free_to_use_overlay <= FLOPPY_LOADER_RESIDENT_ADDRESS, "Module overlay data exceeds FLOPPY_LOADER_RESIDENT_ADDRESS and will overwrite the loader"
 #endif
 
 // Some sanity checking
 #ifdef MODULE_GAME
-#if ( (LOADER_MUSIC_SUCCESS_SIZE > MUSIC_OVERLAY_BUFFER_SIZE) || (LOADER_MUSIC_VICTORY_SIZE > MUSIC_OVERLAY_BUFFER_SIZE) || (LOADER_MUSIC_GAME_OVER_SIZE > MUSIC_OVERLAY_BUFFER_SIZE) )
-#error - Music file is larger than reserved buffer size
-#else
-#endif
+.assert LOADER_MUSIC_SUCCESS_SIZE <= MUSIC_OVERLAY_BUFFER_SIZE, "Success music is larger than its reserved buffer"
+.assert LOADER_MUSIC_VICTORY_SIZE <= MUSIC_OVERLAY_BUFFER_SIZE, "Victory music is larger than its reserved buffer"
+.assert LOADER_MUSIC_GAME_OVER_SIZE <= MUSIC_OVERLAY_BUFFER_SIZE, "Game over music is larger than its reserved buffer"
 #endif // MODULE_GAME

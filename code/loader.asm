@@ -280,9 +280,7 @@ end_jasmin_init
 ; _LoaderResidentStart must be above the highest module overlay address (~$FA90).
 ; Adjust LOADER_RESIDENT_START if the resident code outgrows the $FFDE limit.
 ; -------------------------------------------------------------------------------
-#if * > FLOPPY_LOADER_RESIDENT_ADDRESS
-#error Temporary init section exceeds FLOPPY_LOADER_RESIDENT_ADDRESS
-#endif
+.assert * <= FLOPPY_LOADER_RESIDENT_ADDRESS, "Temporary init section exceeds FLOPPY_LOADER_RESIDENT_ADDRESS"
 _LoaderWiggleRoom
     .dsb FLOPPY_LOADER_RESIDENT_ADDRESS - *
 
@@ -910,6 +908,7 @@ _EndLoaderCode
 ; This is free memory that can be used, when it reaches zero then the loader start address should be changed
 ;
 
+.assert _EndLoaderCode <= $FFFA, "Loader ran out of memory, loader will crash"
     .dsb $FFFA - _EndLoaderCode
 
 ;
@@ -924,9 +923,6 @@ _VectorIRQ          .word _IrqHandler               ; $FFFE-$FFFF - IRQ Vector (
 #if DISPLAYINFO=1
 #echo Remaining space in the loader code: 
 #print (_VectorNMI - _EndLoaderCode)
-#if ( (_VectorNMI - _EndLoaderCode) < 0 )
-#error - Loader ran out of memory, loader will crash
-#endif
 #endif
 
 ; End of the loader - Nothing should come after because it's out of the addressable memory range :)
