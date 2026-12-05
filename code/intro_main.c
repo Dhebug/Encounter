@@ -75,29 +75,28 @@ int gWaitAndFadeMultiplicator = 1;
 
 int FadeToBlack()
 {
-    char y,height;
+    char y,blocCount;
     char* ptrTop;
     char* ptrBottom;
-    char blocHeight;
+    int blocSize;
     if (gIsHires)
     {
-        height    =200/2;
-        blocHeight=3;
+        blocCount =(200/2)/3;
+        blocSize  =40*3;
         ptrTop    =(char*)0xa000;
         ptrBottom =ptrTop+200*40;
         memset((char*)0xbb80+25*40,0,3*40);   // Erase the last 3 lines of the TEXT part of the HIRES screen
     }
     else
     {
-        height    =28/2;
-        blocHeight=1;
+        blocCount =(28/2)/1;
+        blocSize  =40*1;
         ptrTop    =(char*)0xbb80;
         ptrBottom =ptrTop+28*40;
     }
 
-    for (y=0;y<=height/blocHeight;y++)
+    for (y=0;y<=blocCount;y++)
     {
-        int blocSize=40*blocHeight;
         memset(ptrTop,0,blocSize);
         ptrTop+=blocSize;
 
