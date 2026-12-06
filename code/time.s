@@ -14,7 +14,6 @@ _StopClock
 
 
 CountSecondDown
-    ;jmp CountSecondDown
 .(
 +Count1SecondsDown
 +_auto_nop_rts

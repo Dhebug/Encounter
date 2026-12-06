@@ -64,7 +64,6 @@ loop_x
   rol
   and #3                   ; The two top bits are used as an index in the mask table
   tax
-  ;ldx #3
 
   lda (targetPtr),y        ; Read the target
   and _TableMask,x         ; Mask out what we don't want based on the table

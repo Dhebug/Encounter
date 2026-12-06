@@ -83,7 +83,6 @@ _PrintStringInternalAX
     stx _param0+1
 ; _param0 +0/+1 = pointer to the string
 _PrintStringInternal
-    ;jmp _PrintStringInternal
 .(  
     lda _gPrintRemovePrefix
     beq no_prefix_removal

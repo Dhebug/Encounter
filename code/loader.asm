@@ -722,7 +722,6 @@ IrqDoNothing
 ; CHEMA: I am re-using the var ptr_destination, though it
 ; is now the ptr to the buffer to write.
 _WriteData
-	;jmp _WriteData
     ; Flag we want to start avoiding the cumulus bug in the write sector command
     inc avoid_cumulus_bug
     

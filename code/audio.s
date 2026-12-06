@@ -91,7 +91,6 @@ copy_bank
     jmp read_command
 
 CommandSoundWait
-    ;jmp CommandSoundWait
     lda (_SoundDataPointer),y   ; Delay
     sta _PsgPlayDelay
     iny
@@ -193,7 +192,6 @@ CommandAddValue
         
 ; Should not be used to set the enveloppe shape register
 CommandSetValue2
-    ;jmp CommandSetValue2
     jsr SoundRead3
 
     ; Set the value to the virtual register then update the real register

@@ -102,7 +102,6 @@ skip
 ; Loop that executes a stream stream.
 ; Handles the skipable cut scenes as well as timed delays (in numbers of frames)
 _HandleByteStream
-    ;jmp _HandleByteStream
 .(
     jsr _DecrementDelayStream 
     bne end_stream                   ; Still decrementing the delay
@@ -512,7 +511,6 @@ _ByteStreamCommand_END
 ; .byt COMMAND_END_AND_REFRESH
 _ByteStreamCommand_END_AND_REFRESH
 .(
-    ;jmp _ByteStreamCommandEndAndRefresh
     lda #FLAG_END_STREAM|FLAG_REFRESH_SCENE   ; Stop and refresh scene
     bne _ByteStreamCommandEndWithStopCode
 .)
@@ -521,7 +519,6 @@ _ByteStreamCommand_END_AND_REFRESH
 ; .byt COMMAND_END_AND_PARTIAL_REFRESH
 _ByteStreamCommand_END_AND_PARTIAL_REFRESH
 .(
-    ;jmp _ByteStreamCommandEndAndRefresh
     lda #FLAG_END_STREAM|FLAG_PARTIAL_REFRESH   ; Stop and refresh the scene information (ie: we don't run all the image loading)
     bne _ByteStreamCommandEndWithStopCode
 .)
@@ -1239,8 +1236,6 @@ _PrintStatusMessageNextLineAsm
     jmp _PrintStatusMessageAddr
 
 _PrintStatusMessageAsm
-    ;rts
-    ;jmp _PrintStatusMessageAsm
 .(
     ; char* ptrScreen=(char*)0xbb80+40*22;
     lda _gStatusMessageLocation+0
