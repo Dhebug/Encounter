@@ -2336,6 +2336,34 @@ $e940	2660	2660	_gFont12x14
 // (3874 compressed bytes: 81% of 4739 bytes).
 
 */
+
+_PlayMixtape
+.(
+    ; Stop the clock so it does not count in the player play time
+    jsr _StopClock
+
+    ; LOADER_MIXTAPE - About xxx bytes
+    ldx #LOADER_MIXTAPE
+    stx _LoaderEntryIndex
+    lda #<_Mixtape
+    sta _LoaderAddressLow
+    lda #>_Mixtape
+    sta _LoaderAddressHigh
+    jsr _LoadFileFromDirectory
+
+    lda #5                 ; Set the Mixtape module ID (matches the "#MODULE 5" in the build script) so the debugger can resolve symbols
+    sta _osdk_dbg_module
+
+    ; Launch the module
+    jsr _Mixtape
+
+    lda #OSDK_MODULE_ID      ; Restore the main game module ID
+    sta _osdk_dbg_module
+
+    jmp ReturnToGameCleanly  ; We deleted the back buffer, font, etc... need to restore all that cleanly
+.)
+
+
 _PlayMonkeyKing
 .(
     ; The Monkey King minigame fully repaints the HIRES window with its own image,
@@ -2390,28 +2418,23 @@ loop_1
     sta _LoaderAddressHigh
     jsr _LoadFileFromDirectory
 
-    ; Debugger: MonkeyKing is bare-linked (no CRT), so it carries no module-id
-    ; stamp of its own. Mark module 4 (King) active for its symbols at $D6A0+ over
-    ; the whole minigame, then restore this module's id (Game) when it returns —
-    ; King has several exit paths, but they all rts back here, so wrapping the call
-    ; covers them all. Id 4 must match King's "#MODULE 4" section / build id.
-    lda #4
+    lda #4                   ; Set the MonkeyKing ID (matches the "#MODULE 4" in the build script) so the debugger can resolve symbols
     sta _osdk_dbg_module
 
     ; Launch the game
     jsr _Minigame
 
-    lda #OSDK_MODULE_ID
+    lda #OSDK_MODULE_ID      ; Restore the main game module ID
     sta _osdk_dbg_module
 
     ; Restore whatever graphics mode we had
-    MEMCPY($a000+5120,_SavedData1,3040)               ; Restore the bottom half of screen memory
+    MEMCPY($a000+5120,_SavedData1,3040)                ; Restore the bottom half of screen memory
     MEMCPY($9900,_SavedData2,1792)                     ; Restore the bottom charset area data
-
     ; Force clear the upper memory buffers
     MEMSET(_ImageBuffer,_ArkosMusic-_ImageBuffer,64)   ; Clean the masking buffer
     jsr _BlitBufferToHiresWindowInternal          ; Copy the top 5120 bytes with the image content
 
++ReturnToGameCleanly
     ; Invalidate the cached data 
     lda #255
     sta _gCurrentSpriteSheetIndex

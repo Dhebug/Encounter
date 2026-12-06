@@ -182,6 +182,9 @@ _SavedData2 = _SavedData1+3040
 _SavedData3 = _SavedData2+1792
 _Minigame   = _SavedData3+960
 
+; Mixtape overlay information
+_Mixtape = _ImageBuffer
+
 #endif
 
 #ifdef MODULE_INTRO

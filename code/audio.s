@@ -37,7 +37,8 @@ _MusicPsgenvReset   .dsb 1      ; If set to 0, do not update register 13 (TODO: 
 
     .text
 
-_MusicMixerMask     .byt 0      ; By default no channels are reserved for the music
+_MusicMixerMask     .byt 0      ; By default no channels are reserved for the music (bit 6: the music also owns the noise period)
+_MusicOctaveUp      .byt 0      ; Not zero: the music plays one octave higher (needs all three channels in _MusicMixerMask)
 
 _PsgNeedUpdate  .byt 0
 
@@ -328,8 +329,13 @@ end_channel_3_for_music
     stx _PsgenvShape
     lda _MusicPsgenvReset
     sta _PsgenvReset
-end_enveloppe_for_music    
-    
+end_enveloppe_for_music
+
+    bit _MusicMixerMask            ; bit 6 (V): the music owns the noise period
+    bvc end_noise_for_music
+    ldx _MusicPsgfreqNoise
+    stx _PsgfreqNoise
+end_noise_for_music
 
     lda _MusicMixerMask
     beq end_music_mixer
@@ -343,7 +349,21 @@ end_enveloppe_for_music
     sta _Psgmixer
 
 end_music_mixer
-.)        
+
+    ; Halving the periods just copied from the music raises it one octave (fast forward in the mixtape)
+    lda _MusicOctaveUp
+    beq end_octave_up
+    ldx #4
+loop_octave_up
+    lsr _PsgVirtualRegisters+1,x
+    ror _PsgVirtualRegisters,x
+    dex
+    dex
+    bpl loop_octave_up
+    bvc end_octave_up              ; V still holds bit 6 of _MusicMixerMask
+    lsr _PsgfreqNoise
+end_octave_up
+.)
     ; Test
 
     lda _Psgmixer

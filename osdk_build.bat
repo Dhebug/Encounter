@@ -135,6 +135,7 @@ if "%OSDKFILE_INTRO%"==""  goto :partial_build
 if "%OSDKFILE_GAME%"==""   goto :partial_build
 if "%OSDKFILE_OUTRO%"==""  goto :partial_build
 if "%OSDKFILE_KING%"==""   goto :partial_build
+if "%OSDKFILE_MIXTAPE%"=="" goto :partial_build
 goto :build_done
 :partial_build
 ECHO.

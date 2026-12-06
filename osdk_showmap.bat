@@ -48,6 +48,16 @@ IF "%OSDKFILE_KING%"=="" GOTO EndMonkeyKing
 explorer build\map_monkeyking.htm
 :EndMonkeyKing
 
+::
+:: Mixtape
+::
+IF "%OSDKFILE_MIXTAPE%"=="" GOTO EndMixtape
+%osdk%\bin\MemMap.exe -s30 build\symbols_Mixtape build\map_mixtape.htm Mixtape %OSDK%\documentation\documentation.css
+explorer build\map_mixtape.htm
+:EndMixtape
+
+
+
 GOTO End
 
 

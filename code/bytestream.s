@@ -1386,6 +1386,18 @@ _ByteStreamCommand_QUICK_MESSAGE
     lda  _gCurrentStream+1
     sta _param0+1
 
+    jsr _PrintDoubleHeightMessage
+
+    ; gCurrentStream += strlen(gCurrentStream)+1;
+    lda _gStreamNextPtr+0
+    sta _gCurrentStream+0
+    lda _gStreamNextPtr+1
+    sta _gCurrentStream+1
+    rts
+.)
+
+_PrintDoubleHeightMessage
+.(
     ; Set the double height attribute
     lda #10
     sta _param1
@@ -1400,14 +1412,7 @@ _ByteStreamCommand_QUICK_MESSAGE
     lda #>($bb80+40*21)
     sta tmp1+1
     
-    jsr _PrintStatusMessageAddr
-
-    ; gCurrentStream += strlen(gCurrentStream)+1;
-    lda _gStreamNextPtr+0
-    sta _gCurrentStream+0
-    lda _gStreamNextPtr+1
-    sta _gCurrentStream+1
-    rts
+    jmp _PrintStatusMessageAddr
 .)
 
 

@@ -598,6 +598,9 @@ AddDefine LOADER_MONKEY_KING_HIRES {FileIndex}
 AddFile ..\build\files\monkey_king.o
 AddDefine LOADER_MONKEY_KING {FileIndex}
 
+AddFile ..\build\files\mixtape.o
+AddDefine LOADER_MIXTAPE {FileIndex}
+
 
 ;
 ; The scores: They should be uncompressed because they are going to be overwritten

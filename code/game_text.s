@@ -1500,6 +1500,11 @@ _gDescriptionLibrary
 // MARK: Study Room
 _gDescriptionStudyRoom
 .(
+#ifdef TESTING_MIXTAPE    
+    DISPLAY_IMAGE(LOADER_PICTURE_TAPE_DECK)
+    CALL_NATIVE(_PlayMixtape)
+    DISPLAY_IMAGE(LOADER_PICTURE_LOCATIONS_START+e_LOC_STUDY_ROOM)
+#endif
     SET_ITEM_LOCATION(e_ITEM_NormalWindow,e_LOC_CURRENT)
 
     ; Is the gun cabinet open?
@@ -2781,6 +2786,7 @@ _gCombineItemMappingsArray
     COMBINE_MAPPING(e_ITEM_Petrol,e_ITEM_Rope               ,_CombinePetrolWithRope)
     COMBINE_MAPPING(e_ITEM_Petrol,e_ITEM_GunPowder          ,_CombinePetrolWithGunPowder)
     COMBINE_MAPPING(e_ITEM_Towel,e_ITEM_Water               ,_CombineTowelWithWater)
+    COMBINE_MAPPING(e_ITEM_Mixtape,e_ITEM_TapeDeck          ,_CombineTapeEquipment)
     VALUE_MAPPING2(255,255    ,_ErrorCannotDo)
 
 
@@ -6226,6 +6232,8 @@ _gUseItemMappingsArray
     VALUE_MAPPING(e_ITEM_Television         , _UseTelevision)
     VALUE_MAPPING(e_ITEM_ChemistryBook      , _UseChemistryBook)
     VALUE_MAPPING(e_ITEM_Oric               , _UseOricComputer)
+    VALUE_MAPPING(e_ITEM_Mixtape            , _UseMixtape)    
+    VALUE_MAPPING(e_ITEM_TapeDeck           , _UseTapeDeck)    
 #ifdef PRODUCT_TYPE_GAME_DEMO
     VALUE_MAPPING(e_ITEM_DemoMessage        , _UseDemoMessage)
 #endif // PRODUCT_TYPE_GAME_DEMO
@@ -7106,6 +7114,71 @@ _UseGameConsole
 #else
     KEYPRESS_MESSAGE("Tempting, but I'm working.")
 #endif
+    END_AND_REFRESH
+.)
+
+
+
+_UseMixtape
+.(
+    ; If we are in the study room we play the tape
+    JUMP_IF_TRUE(_CombineTapeEquipment,CHECK_PLAYER_LOCATION(e_LOC_STUDY_ROOM))
+
+    ; At the car the battery is dead, so its own player is no use
+    IF_TRUE(CHECK_PLAYER_LOCATION(e_LOC_ABANDONED_CAR),car)
+#ifdef LANGUAGE_FR
+        INFO_MESSAGE("La batterie semble morte.")
+#elif defined(LANGUAGE_NO)
+        INFO_MESSAGE("Batteriet virker dødt.")
+#else
+        INFO_MESSAGE("The battery seems dead.")
+#endif
+    ENDIF(car)
+
+    ; Else we display an error message telling the player they are missing something to play the tape
+#ifdef LANGUAGE_FR
+    KEYPRESS_MESSAGE("Il me faut un magnéto.")
+#elif defined(LANGUAGE_NO)
+    KEYPRESS_MESSAGE("Jeg trenger en kassettspiller.")
+#else
+    KEYPRESS_MESSAGE("I need a tape player.")
+#endif
+    
+    END_AND_REFRESH
+.)
+
+_UseTapeDeck
+.(
+    ; We can play the mixtape if it's in the room or in the player inventory
+    JUMP_IF_TRUE(_CombineTapeEquipment,CHECK_ITEM_LOCATION(e_ITEM_Mixtape,e_LOC_CURRENT))
+    JUMP_IF_TRUE(_CombineTapeEquipment,CHECK_ITEM_LOCATION(e_ITEM_Mixtape,e_LOC_INVENTORY))
+
+    ; Else we display an error message telling the player there are no tapes to play
+    DISPLAY_IMAGE(LOADER_PICTURE_TAPE_DECK)
+#ifdef LANGUAGE_FR
+    KEYPRESS_MESSAGE("Il n'y a pas de cassettes.")
+#elif defined(LANGUAGE_NO)
+    KEYPRESS_MESSAGE("Det er ingen kassetter.")
+#else
+    KEYPRESS_MESSAGE("There are no tapes.")
+#endif
+    END_AND_REFRESH
+.)
+
+
+_CombineTapeEquipment
+.(
+    ; Show the tape in the hand
+    DISPLAY_IMAGE(LOADER_PICTURE_MIXTAPE)
+#ifdef LANGUAGE_FR
+    INFO_MESSAGE("Le moment de vérité...")
+#elif defined(LANGUAGE_NO)
+    INFO_MESSAGE("Sannhetens øyeblikk...")
+#else
+    INFO_MESSAGE("Moment of truth...")
+#endif
+    DISPLAY_IMAGE(LOADER_PICTURE_TAPE_DECK)
+    CALL_NATIVE(_PlayMixtape)
     END_AND_REFRESH
 .)
 

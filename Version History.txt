@@ -441,8 +441,6 @@
 - Internal: Updated the loader system to use direct linkage (imported from Cybernova)
 - Internal: The project has been adapted to use the OSDK 2.0 toolchain
 
-x.x.x
+1.x.x
 - Bug Fix: The "Press Escape or use <-> to navigate" should not block the attract mode anymore
-- Improvement: There is now a tape deck in the house
-
-
+- Improvement: There is now a tape deck in the house, it can be used to play the mixtape!

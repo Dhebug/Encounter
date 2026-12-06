@@ -161,7 +161,7 @@ IF "%OSDKFILE_KING%"=="" GOTO EndMonkeyKing
 ECHO.
 ECHO %ESC%[96m== Compiling Monkey King ==%ESC%[0m
 
-SET OSDKLINK=-b -S ..\build\symbols_GameProgram -t _Minigame
+SET OSDKLINK=-b -S ..\build\symbols_GameProgram -t _Minigame -r LANGUAGE_%LANGUAGE%
 SET OSDKNAME=monkey_king
 SET OSDKFILE=%OSDKFILE_KING%
 SET OSDKCPPFLAGS=%OSDKCPPFLAGSCOPY% -DMODULE_MONKEY_KING
@@ -172,6 +172,28 @@ copy build\final.out ..\build\files\monkey_king.o >NUL
 copy build\symbols ..\build\symbols_MonkeyKing >NUL
 copy build\symbols_ext ..\build\symbols_ext_MonkeyKing >NUL 2>NUL
 :EndMonkeyKing
+
+
+::
+:: Mixtape
+::
+IF "%OSDKFILE_MIXTAPE%"=="" GOTO EndMixtape
+ECHO.
+ECHO %ESC%[96m== Compiling Mixtape ==%ESC%[0m
+
+SET OSDKLINK=-b -S ..\build\symbols_GameProgram -t _Mixtape -r LANGUAGE_%LANGUAGE%
+SET OSDKNAME=mixtape
+SET OSDKFILE=%OSDKFILE_MIXTAPE%
+SET OSDKCPPFLAGS=%OSDKCPPFLAGSCOPY% -DMODULE_MIXTAPE
+SET OSDKXAPARAMS=%OSDKXAPARAMSCOPY% -DMODULE_MIXTAPE -DOSDK_MODULE_ID=5
+CALL %OSDK%\bin\make.bat %OSDKFILE%
+IF ERRORLEVEL 1 GOTO Error
+copy build\final.out ..\build\files\mixtape.o >NUL
+copy build\symbols ..\build\symbols_Mixtape >NUL
+copy build\symbols_ext ..\build\symbols_ext_Mixtape >NUL 2>NUL
+:EndMixtape
+
+
 
 ::
 :: Combined multi-module symbol file for the VS Code debugger (osdk-debug extension):
@@ -199,6 +221,8 @@ if exist ..\build\symbols_ext_OutroProgram echo #MODULE 3 Outro
 if exist ..\build\symbols_ext_OutroProgram type ..\build\symbols_ext_OutroProgram
 if exist ..\build\symbols_ext_MonkeyKing echo #MODULE 4 King
 if exist ..\build\symbols_ext_MonkeyKing type ..\build\symbols_ext_MonkeyKing
+if exist ..\build\symbols_ext_Mixtape echo #MODULE 5 Mixtape
+if exist ..\build\symbols_ext_Mixtape type ..\build\symbols_ext_Mixtape
 ) > ..\build\symbols_ext_combined
 )
 
