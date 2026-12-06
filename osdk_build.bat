@@ -17,6 +17,8 @@ echo %ESC%[1mBuild started: %date% %time%%ESC%[0m
 set ENCOUNTER_BUILD_START=%time%
 
 SET OSDKBRIEF=NOPAUSE
+:: Exit code of the whole build: any error path sets it to 1
+SET BUILD_RESULT=0
 
 ::
 :: Initial check.
@@ -96,6 +98,7 @@ goto End
 :: Outputs an error message
 ::
 :ErCfg
+SET BUILD_RESULT=1
 ECHO == ERROR ==
 ECHO The Oric SDK was not configured properly
 ECHO You should have a OSDK environment variable setted to the location of the SDK
@@ -107,6 +110,7 @@ GOTO End
 :: Outputs a version error message
 ::
 :ErVersion
+SET BUILD_RESULT=1
 ECHO == ERROR ==
 ECHO This project requires OSDK %OSDK_REQUIRED% or newer.
 ECHO Your OSDK is too old, or cannot report its version.
@@ -116,6 +120,7 @@ GOTO End
 
 
 :Error
+SET BUILD_RESULT=1
 ECHO.
 ECHO %ESC%[41mAn Error has happened. Build stopped%ESC%[0m
 
@@ -144,3 +149,4 @@ ECHO %ESC%[48;5;130;37m Test build: one or more OSDKFILE_* modules are commented
 
 echo.
 echo.
+exit /b %BUILD_RESULT%
