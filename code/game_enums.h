@@ -317,6 +317,7 @@ typedef enum
 #define POINTS_IGNITED_BOMB               100
 
 #define POINTS_COMBINED_BATTERIES_GAME    100
+#define POINTS_LISTENED_TO_MIXTAPE        100
 
 #define POINTS_WINDOW_ROPE                100
 #define POINTS_COMBINED_CUE_ROPE          100
