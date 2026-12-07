@@ -375,8 +375,6 @@ RestartHero
 
 ; Full death, start again
 FullDeath
-	;jmp _main
-
     ; At the end of the session we compare if this score is the best of this session
     jsr _UpdateSessionScoreBest
     jmp game_retry_loop              ; Back to the selection menu
@@ -1701,7 +1699,6 @@ skip_sprite
 ; This should only be called for sprites that are only used once
 _PatchSprites
 .(
-    ;rts
 	ldx #0
 loop_sprite
 	lda SpriteTableScreenX,x        ; Screen address

@@ -158,7 +158,6 @@ extern union ParamType param2;
 #define PrintErrorMessage(message)         { param0.ptr=message;asm("jsr _PrintErrorMessageAsm"); } 
 #define PrintErrorMessageShort(message)    { param0.ptr=message;asm("jsr _PrintErrorMessageShortAsm"); } 
 
-char KeywordCompare(); // Fill param0.ptr=first;param1.ptr=second; first, returns in X
 extern const char* gKeywordString;
 
 extern unsigned char gIsHires;
