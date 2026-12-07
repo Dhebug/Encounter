@@ -446,7 +446,7 @@ _Text_Loading_FirstTimeEver
     .byt 0
 _Text_Loading_SecondTime    
     .byt "Pressez",3,"ESPACE",7,"pour afficher le",6,"menu",TEXT_CRLF
-    .byt "Tappez",3,"AIDE",7,"pour afficher toutes",TEXT_CRLF
+    .byt "Tapez",3,"AIDE",7,"pour afficher toutes",TEXT_CRLF
     .byt "les",6,"instructions",7,"comprises par le jeu",0
 _Text_Loading_ThirdTime    
     .byt "Certains objets ont plusieurs usages...",TEXT_CRLF

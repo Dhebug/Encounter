@@ -7178,7 +7178,22 @@ _CombineTapeEquipment
     INFO_MESSAGE("Moment of truth...")
 #endif
     DISPLAY_IMAGE(LOADER_PICTURE_TAPE_DECK)
+    JUMP_IF_TRUE(music_disabled,CHECK_ADDRESS_VALUE(_gMusicEnabled,0))
     CALL_NATIVE(_PlayMixtape)
+    INCREASE_SCORE(POINTS_LISTENED_TO_MIXTAPE)
+    END_AND_REFRESH
+
+music_disabled    ; If the music is disabled in the settings, we skip the player    
+#ifdef LANGUAGE_FR
+    INFO_MESSAGE("Quel son !")
+    KEYPRESS_MESSAGE("Dommage, vous avez coupé la musique.")
+#elif defined(LANGUAGE_NO)
+    INFO_MESSAGE("For en låt!")
+    KEYPRESS_MESSAGE("Synd du har skrudd av musikken.")
+#else
+    INFO_MESSAGE("What a tune!")
+    KEYPRESS_MESSAGE("Shame you turned the music off.")
+#endif
     END_AND_REFRESH
 .)
 
