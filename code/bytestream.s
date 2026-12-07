@@ -1221,8 +1221,6 @@ _Adjust_gStreamNextPtr
 
 
 
-; _param0+0/+1=pointer to message
-; _param1=color
 _PrintStatusMessageNextLineAsm
 .(
 message_ptr     = _param0   ; @ptr16 Message to print (a zero ends it)
