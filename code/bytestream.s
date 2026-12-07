@@ -1224,69 +1224,74 @@ _Adjust_gStreamNextPtr
 ; _param0+0/+1=pointer to message
 ; _param1=color
 _PrintStatusMessageNextLineAsm
+.(
+message_ptr     = _param0   ; @ptr16 Message to print (a zero ends it)
+message_color   = _param1   ; Colour code written in front of the message
+line_ptr        = tmp0      ; @ptr16 Screen line the message goes on
+second_line_ptr = tmp1      ; @ptr16 Also written: the same line, except for double height (_PrintDoubleHeightMessage)
+
     clc
     lda _gStatusMessageLocation+0
     adc #40
-    sta tmp0+0
-    sta tmp1+0
+    sta line_ptr+0
+    sta second_line_ptr+0
     lda _gStatusMessageLocation+1
     adc #0
-    sta tmp0+1
-    sta tmp1+1
+    sta line_ptr+1
+    sta second_line_ptr+1
     jmp _PrintStatusMessageAddr
 
-_PrintStatusMessageAsm
-.(
++_PrintStatusMessageAsm
     ; char* ptrScreen=(char*)0xbb80+40*22;
     lda _gStatusMessageLocation+0
-    sta tmp0+0
-    sta tmp1+0
+    sta line_ptr+0
+    sta second_line_ptr+0
     lda _gStatusMessageLocation+1
-    sta tmp0+1
-    sta tmp1+1
+    sta line_ptr+1
+    sta second_line_ptr+1
 +_PrintStatusMessageAddr
     ; Write the color code
     ldy #1
-    lda _param1
-    sta (tmp0),y
-    sta (tmp1),y
+    lda message_color
+    sta (line_ptr),y
+    sta (second_line_ptr),y
 
     ; Clear the rest of the line
     lda #32
 loop_clear
     iny
-    sta (tmp0),y
-    sta (tmp1),y
+    sta (line_ptr),y
+    sta (second_line_ptr),y
     cpy #39
     bne loop_clear
 
     ; Write the message
     clc
-    lda tmp0+0
+    lda line_ptr+0
     adc #2
-    sta tmp0+0
-    lda tmp0+1
+    sta line_ptr+0
+    lda line_ptr+1
     adc #0
-    sta tmp0+1
+    sta line_ptr+1
 
     clc
-    lda tmp1+0
+    lda second_line_ptr+0
     adc #2
-    sta tmp1+0
-    lda tmp1+1
+    sta second_line_ptr+0
+    lda second_line_ptr+1
     adc #0
-    sta tmp1+1
+    sta second_line_ptr+1
 
     ldy #0
 loop_message    
-    lda (_param0),y
+    lda (message_ptr),y
     beq end_message
-    sta (tmp0),y
-    sta (tmp1),y
+    sta (line_ptr),y
+    sta (second_line_ptr),y
     iny
     jmp loop_message
 end_message    
-    ; Adjust the pointer to the next position (_param0+y+1)
+    ; Adjust the pointer to the next position (message_ptr+y+1)
     jmp _Adjust_gStreamNextPtr
 .)
 
