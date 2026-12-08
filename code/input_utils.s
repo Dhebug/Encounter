@@ -1,5 +1,6 @@
 
 #include "params.h"
+#include "game_enums.h"
 
     .zero
 
@@ -11,6 +12,7 @@ _gWordCount         .dsb 1      ; How many tokens/word did we find in the input 
 _gAnswerProcessingCallback .dsb 2
 _gInputShift        .dsb 1
 _gInputErrorCounter .dsb 1
+_gInputErrorHint    .dsb 1      ; Not zero when the error is in the action being typed: "Try HELP" shows instead of the item highlights
 _gInputDone         .dsb 1
 _gWordBuffer        .dsb MAX_WORDS 	; One byte identifier of each of the identified words (verb, then items) @enum word_id|item_id
 
@@ -38,6 +40,7 @@ _ResetInput
 .)
 
 
+#ifdef MODULE_GAME
 // MARK:Input Check Key
 _InputCheckKey
 .(
@@ -82,32 +85,29 @@ empty
 _InputDelete
 .(    
     ldx _gInputBufferPos
-    beq InputQuit
+    beq InputQuit               ; Nothing to delete, the buffer is already empty
 
-    lda _KeyBank+2
+    lda _KeyBank+2              ; Check if CTRL is pressed
     and #16
     bne delete_word
 
-delete_character
+delete_character                ; Delete a single character
     jsr _InputDeleteCharacter
 
-    ldx #<_KeyClickHData
+    ldx #<_KeyClickHData        ; Play a key click sound
     ldy #>_KeyClickHData
     jmp _PlaySoundAsmXY
 
-delete_word              ; If CTRL is pressed, we delete the entire word from the input buffer
-    ;jmp delete_word
+delete_word                     ; Delete the current word
+    jsr _InputDeleteCharacter   ; Returns the new position in X
+    txa
+    beq done_deleting_word      ; Buffer empty
     lda _gInputBuffer-1,x
     cmp #32
-    beq done_word
-    jsr _InputDeleteCharacter
-    cpx #0
-    bne delete_word
+    bne delete_word             ; We keep space separators
 
-done_word
-    jsr _InputDeleteCharacter
-
-    ldx #<_Swoosh
+done_deleting_word
+    ldx #<_Swoosh               ; Play a "swoosh" sound
     ldy #>_Swoosh
     jsr _PlaySoundAsmXY
 
@@ -135,7 +135,7 @@ _InputDefaultKey
     bcs not_shifted_letter
 letter_a_z
     ora #32
-    sta _gInputKey   ; Make the character lower case
+    sta _gInputKey              ; Ensure the character is lower case
 not_shifted_letter
 
     ldx _gInputBufferPos
@@ -149,19 +149,46 @@ not_shifted_letter
     sta _gInputBuffer,x         ; And put the null terminator
     stx _gInputBufferPos
 
+    jsr _ParseInputBuffer       ; Call the parser to figure out if the word is valid or not by setting the color
+    lda _gInputWordColor
+    cmp #e_INPUT_WORD_INVALID   ; No keyword starts like this
+    beq refuse_character
+
 clickSound    
     ldx #<_KeyClickLData
     ldy #>_KeyClickLData
     jmp _PlaySoundAsmXY
 
+refuse_character
+    jsr _InputDeleteCharacter
+
 +_InputError
     lda #25
     sta _gInputErrorCounter
+
+    ; "Try HELP" when the error is in the action (the first word), except RETURN after a valid action: then an item is missing
+    ldx #0
+    lda _gContainerRequestMode      ; Answering "Carry it in what?": the first word is an item
+    bne set_hint
+    lda _gInputWordStart            ; Not the first word
+    bne set_hint
+    lda _gInputKey
+    cmp #KEY_RETURN
+    bne show_hint
+    lda _gWordBuffer+0
+    cmp #e_WORD_COUNT_
+    bne set_hint                    ; RETURN after a valid action
+show_hint
+    dex
+set_hint
+    stx _gInputErrorHint
+
 +_PlayErrorSound
     ldx #<_ErrorPlop
     ldy #>_ErrorPlop
     jmp _PlaySoundAsmXY
 .)
+#endif
 
 
 

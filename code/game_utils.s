@@ -26,6 +26,10 @@ _gShouldCleanWindow         .dsb 1
 _gActionMenuCount           .dsb 1
 _gMaxWordIndex              .dsb 1
 
+_gInputWordColor            .dsb 1       ; State of the word being typed, also its color @enum input_word_state
+_gInputWordStart            .dsb 1       ; Offset of the word being typed inside gInputBuffer (its color code goes in the space before it)
+_gInputCompletionPtr        .dsb 2       ; @ptr16 Text of the keyword the word being typed matches (valid when green): SPACE and RETURN copy it over the word
+
     .text
 
 ;
@@ -546,7 +550,6 @@ control_pressed
 
 ; gInventoryOffset-=40
 shift_pressed
-;    jsr _Panic
     ldx #e_WORD_UP
     cpy #KEY_UP
     beq not_scroll_up   
@@ -601,11 +604,14 @@ _CancelText .byt "-CANCEL-",0
 #endif
 
 
-; param0 = input keyword
+; Given a keyword id from the enum, returns a pointer to the string representation
 ; Result string in _gKeywordString+0/1
 _GetKeywordString
 .(
-    lda _param0
+keyword_id      = _param0   ; The keyword to find (word or item id)
+keyword_entry   = tmp0      ; @ptr16 Current entry of gWordsArray
+
+    lda keyword_id
     cmp #e_WORD_COUNT_
     bne valid_keyword
 
@@ -655,34 +661,34 @@ found_zero
 find_verb    
     ; Try to find the keyword in the table
     lda #<_gWordsArray
-    sta tmp0+0
+    sta keyword_entry+0
     lda #>_gWordsArray
-    sta tmp0+1
+    sta keyword_entry+1
 loop_search_keyword
     ldy #2
-    lda (tmp0),y
+    lda (keyword_entry),y
     cmp #e_WORD_COUNT_
     beq reset_input               ; Not supposed to happen if the code above is correct.
 auto_keyword = *+1    
-    cmp _param0                   ; Match with the token 
+    cmp keyword_id                ; Match with the token
     beq found_it
     ; Next keyword
     clc
-    lda tmp0+0
+    lda keyword_entry+0
     adc #3
-    sta tmp0+0
-    lda tmp0+1
+    sta keyword_entry+0
+    lda keyword_entry+1
     adc #0
-    sta tmp0+1
+    sta keyword_entry+1
     bne loop_search_keyword
 
 found_it
     ; Get the pointer to the word
     ldy #0
-    lda (tmp0),y
+    lda (keyword_entry),y
     sta _gKeywordString+0
     iny
-    lda (tmp0),y
+    lda (keyword_entry),y
     sta _gKeywordString+1
 
     rts
@@ -691,31 +697,22 @@ found_it
 
 _PrintKeywordBuffer
 .(
+keyword_id      = _param0   ; The keyword being printed
+screen_ptr      = tmp2      ; @ptr16 Where the keyword is printed
+
+    ; The words are valid, like the words typed so far
+    ldy #40+1
+    lda #e_INPUT_WORD_VALID
+    sta (_gStatusMessageLocation),y
+
     ; Initialize the start of the command field location 
     clc
     lda _gStatusMessageLocation+0
-    adc #40+1
-    sta tmp2+0
+    adc #40+2
+    sta screen_ptr+0
     lda _gStatusMessageLocation+1
     adc #0
-    sta tmp2+1
-
-    ; Force redraw the prompt in green
-    ldy #0
-    lda #2             ; Green
-    sta (tmp2),y
-    iny 
-    lda #">"           ; Prompt
-    sta (tmp2),y
-
-    ; Increment the pointer to the start of the actual input
-    clc
-    lda tmp2+0
-    adc #2
-    sta tmp2+0
-    lda tmp2+1
-    adc #0
-    sta tmp2+1
+    sta screen_ptr+1
 
     ldy #0
     sty buffer_position
@@ -726,7 +723,7 @@ word_loop
     ldy _gWordBuffer,x
     cpy #e_WORD_COUNT_           ; Last keyword in the buffer?
     beq clear_line
-    sty _param0
+    sty keyword_id
     pha
     jsr _GetKeywordString
 
@@ -738,25 +735,25 @@ print_word_loop
     beq done_printing
     cmp #" "
     beq done_printing
-    sta (tmp2),y
+    sta (screen_ptr),y
     iny
     inc buffer_position
     bne print_word_loop
 done_printing
     ; Print a space separator character
     lda #" "
-    sta (tmp2),y
+    sta (screen_ptr),y
     iny
     inc buffer_position
 
     ; Increase buffer position based on the size of the keyword
     clc
     tya
-    adc tmp2+0
-    sta tmp2+0
-    lda tmp2+1
+    adc screen_ptr+0
+    sta screen_ptr+0
+    lda screen_ptr+1
     adc #0
-    sta tmp2+1
+    sta screen_ptr+1
 
     pla
     tax
@@ -770,9 +767,9 @@ clear_line
     ldy #0
     ldx buffer_position
 clear_line_loop    
-    cpx #37
+    cpx #38
     bcs end_of_line
-    sta (tmp2),y
+    sta (screen_ptr),y
     iny
     inx
     bne clear_line_loop
@@ -802,6 +799,24 @@ bad_input
 check_input
     jsr _ParseInputBuffer         ; Convert each of the words into a token id
 
+    ; Complete a valid word (an incomplete one needs more letters)
+    lda _gInputWordColor
+    cmp #e_INPUT_WORD_VALID
+    bne check_words
+    ldx _gInputWordStart
+    ldy #0
+complete_word
+    lda (_gInputCompletionPtr),y
+    jsr ConvertChar               ; Lower case without accents, and a space ends an item keyword
+    sta _gInputBuffer,x
+    beq word_completed
+    inx
+    iny
+    bne complete_word
+word_completed
+    stx _gInputBufferPos
+
+check_words
     ; Validate that all the words are actually valid
     ldx _gWordCount
     beq show_action_menu          ; bad_input                 ; No keyword -> bad input (should use that to show the token selector menu)
@@ -835,9 +850,18 @@ check_return
     bne bad_input                 ; Different number of parameters = not good
 
 check_space
+    ldy _gInputBufferPos
+    lda _gInputBuffer-1,y
+    cmp #" "+1
+    bcc bad_input                 ; Only one space between words (or after any other code below 32)
     cpx _gWordCount               ; Compare with the number of keywords entered
     bcs good_input                ; Still some keywords to input = OK
-    bcc bad_input                 ; X>=word count
+    lda _gInputWordColor
+    cmp #e_INPUT_WORD_VALID       ; SPACE only completed the last word
+    bne bad_input
+    lda #0
+    sta _gInputKey                ; So no space gets added after it
+    beq good_input
 
 show_action_menu
     jsr _PrintActionMenu
@@ -848,7 +872,7 @@ show_action_menu
 
 
 // A=input char
-// X=result
+// A=result, with the flags set from it (Z=1 at the end of a keyword)
 ConvertChar
 .(
     ; We replace spaces by zeroes to stop the scan (our keywords are insecable)
@@ -922,6 +946,7 @@ change_to_a2
 not_aa
 
 #endif
+    ora #0             ; Set the flags from the character (they still hold the last compare)
     rts
 .)
 
@@ -968,7 +993,6 @@ found
 
 // MARK:Run Action
 _RunAction
-    ;jmp _RunAction
 .(
     ; Start by loading the stream pointer since all the comands use that
     ldy #2
@@ -1101,18 +1125,9 @@ _HandleKeywordHighlight
     ; If there is an input error, and it's an actual item, we high-light the items
     lda _gInputErrorCounter
     beq end_input_error
-    lda _gWordCount                    ; If we have more than one keyword, there's definitely a wrong item
-    cmp #1
-    bcs force_shift
-
-    lda _gAnswerProcessingCallback+0   ; If we were asking for a container, that's also definitely a wrong item
-    cmp #<_ProcessContainerAnswer
-    bne end_input_error
-    lda _gAnswerProcessingCallback+1
-    cmp #>_ProcessContainerAnswer
+    lda _gInputErrorHint               ; An error in the action shows "Try HELP" instead
     bne end_input_error
 
-force_shift    
     lda #16
     sta _ShouldShowKeyWords
 end_input_error
@@ -2449,10 +2464,20 @@ loop_1
 
 
 
-; ParseInputBuffer - Parses the input buffer and fills gWordBuffer with word IDs
-; At the end of the parsing, each of the words is terminated by a zero so it can be printed individually
+; Parses gInputBuffer into gWordBuffer (keyword ids)
+; A partly typed word counts when it is a whole keyword, or the start of only one
+; Also sets gInputWordColor, the state of the word being typed
 _ParseInputBuffer
 .(
+word_ptr        = _param0   ; @ptr16 Start of the word being parsed, in gInputBuffer
+keyword_ptr     = _param1   ; @ptr16 Text of the keyword it is compared with
+typed_char      = _param2   ; Current character of the word, lower case without accents
+match_count     = tmp2      ; How many keywords the word starts
+word_end        = tmp3      ; Where the word ends in gInputBuffer
+first_match     = tmp4      ; The first keyword the word starts (e_WORD_COUNT_ when none)
+list_ptr        = tmp5      ; @ptr16 Current entry of gWordsArray or gItems
+item_text       = tmp7      ; @ptr16 Description of the current item
+
     lda #e_WORD_COUNT_              ; Clear gWordBuffer to e_WORD_COUNT_
     sta _gWordBuffer+0
     sta _gWordBuffer+1
@@ -2461,6 +2486,11 @@ _ParseInputBuffer
     ldy #0                          ; Y = index into gInputBuffer
     sty _gWordCount                 ; gWordCount = 0
 
+next_word
+    lda #e_INPUT_WORD_INCOMPLETE    ; Nothing typed yet for the next word
+    sta _gInputWordColor
+    sty _gInputWordStart
+
 main_loop
     lda _gInputBuffer,y             ; car = gInputBuffer[y]
     beq done                        ; Null terminator = done
@@ -2468,10 +2498,17 @@ main_loop
     cmp #" "
     bne not_space
     iny                             ; Skip space
-    bne main_loop                   ; Always branches (Y won't be 0)
+    bne next_word                   ; Always branches (Y won't be 0)
 
 not_space
-    sty tmp2                        ; tmp2 = inputPtr (start of word)
+    ; word_ptr = &gInputBuffer[y] (same for verb and item searches)
+    clc
+    tya
+    adc #<_gInputBuffer
+    sta word_ptr+0
+    lda #>_gInputBuffer
+    adc #0
+    sta word_ptr+1
 
 find_end_word
     iny
@@ -2481,62 +2518,70 @@ find_end_word
     bne find_end_word
 
 end_word_found
-    sty tmp3                        ; tmp3 = endWordPtr
+    sty word_end
 
-    ; param0 = &gInputBuffer[inputPtr] (same for verb and item searches)
-    clc
-    lda #<_gInputBuffer
-    adc tmp2
-    sta _param0
-    lda #>_gInputBuffer
-    adc #0
-    sta _param0+1
-
-    ; foundKeywordId = e_WORD_COUNT_ (not found)
+    ; No keyword starts with the word yet
     ldx #e_WORD_COUNT_
+    stx first_match
+    ldx #0
+    stx match_count
 
-    ; If gWordCount == 0, search verbs first
+    ; If gWordCount == 0, search verbs first (items when answering the container question)
     lda _gWordCount
+    ora _gContainerRequestMode
     bne search_items
     
     ; Search in gWordsArray (verbs)
     lda #<_gWordsArray
-    sta tmp5
+    sta list_ptr+0
     lda #>_gWordsArray
-    sta tmp5+1
+    sta list_ptr+1
 
 search_verbs_loop
     ldy #2
-    lda (tmp5),y                    ; keywordPtr->id
+    lda (list_ptr),y                ; Keyword id
     cmp #e_WORD_COUNT_
-    beq search_items                ; End of verb list
+    beq searched                    ; End of verb list
     tax                             ; Save verb ID
     
-    ldy #0                          ; param1 = keywordPtr->word (param0 already set)
-    lda (tmp5),y
-    sta _param1
+    ldy #0                          ; keyword_ptr = text of the keyword (word_ptr already set)
+    lda (list_ptr),y
+    sta keyword_ptr+0
     iny
-    lda (tmp5),y
-    sta _param1+1
+    lda (list_ptr),y
+    sta keyword_ptr+1
     
-    jsr _KeywordCompare
-    bne next_verb                   ; Z=0 means no match
+    jsr CheckKeyword
+    bne next_verb                   ; Z=0 means not the whole keyword: keep searching
+
+searched
+    ; The state is match_count+1: e_INPUT_WORD_INVALID for none, VALID for one, INCOMPLETE for several (none chosen yet)
+    ldx first_match
+    lda match_count
+    cmp #e_INPUT_WORD_INCOMPLETE-1
+    bcc color_ok
+    lda #e_INPUT_WORD_INCOMPLETE-1
+    ldx #e_WORD_COUNT_
+color_ok
+    tay
+    iny
+    sty _gInputWordColor
     
 store_word
     ldy _gWordCount
     stx _gWordBuffer,y
     inc _gWordCount
     
-    ldy tmp3                        ; Y = endWordPtr, continue scanning
+    ldy word_end                    ; Continue scanning after the word
     bne main_loop
 
 next_verb
     clc
-    lda tmp5
+    lda list_ptr+0
     adc #3                          ; sizeof(keyword) = 3
-    sta tmp5
+    sta list_ptr+0
     bcc search_verbs_loop
-    inc tmp5+1
+    inc list_ptr+1
     bne search_verbs_loop           ; Always branches (high byte won't be 0)
 
 done
@@ -2544,29 +2589,35 @@ done
 
 search_items
     lda #<_gItems
-    sta tmp5
+    sta list_ptr+0
     lda #>_gItems
-    sta tmp5+1
+    sta list_ptr+1
     
     ldx #0                       ; itemId = 0
 search_items_loop
     cpx #e_ITEM_COUNT_
-    bne keep_searching    
-    ldx #e_WORD_COUNT_
-    bne store_word
+    beq searched
+
+    ; Check if accessible
+    ldy #2
+    lda (list_ptr),y                ; Item location
+    cmp #e_LOC_INVENTORY
+    beq keep_searching
+    cmp _gCurrentLocation
+    bne next_item                   ; Not accessible, keep searching
     
 keep_searching    
     ; Get description pointer, find '_'
     ldy #0
-    lda (tmp5),y
-    sta tmp7
+    lda (list_ptr),y
+    sta item_text+0
     iny
-    lda (tmp5),y
-    sta tmp7+1
+    lda (list_ptr),y
+    sta item_text+1
     
     ldy #0
 find_underscore
-    lda (tmp7),y
+    lda (item_text),y
     beq compare_item
     iny
     cmp #"_"
@@ -2574,63 +2625,87 @@ find_underscore
     ; Y now points past the '_'
 
 compare_item
-    ; param1 = description + Y (after '_'), param0 already set
+    ; keyword_ptr = description + Y (after '_'), word_ptr already set
     tya
     clc
-    adc tmp7
-    sta _param1
-    lda tmp7+1
+    adc item_text+0
+    sta keyword_ptr+0
+    lda item_text+1
     adc #0
-    sta _param1+1
+    sta keyword_ptr+1
     
-    jsr _KeywordCompare
-    bne next_item                   ; Z=0 means no match
-  
-    ; X contains our current match    
-    ; Check if accessible
-    ldy #2
-    lda (tmp5),y                    ; itemPtr->location
-    cmp #e_LOC_INVENTORY
-    beq store_word
-    cmp _gCurrentLocation
-    beq store_word
-    ; Not accessible, keep searching
+    jsr CheckKeyword
+    beq searched                    ; The whole keyword: no need to look further
 
 next_item
     inx
     clc
-    lda tmp5
+    lda list_ptr+0
     adc #6                          ; sizeof(item) = 6
-    sta tmp5
+    sta list_ptr+0
     bcc search_items_loop
-    inc tmp5+1
+    inc list_ptr+1
     bne search_items_loop           ; Always branches (high byte won't be 0)
+
+
+; X = keyword id, keyword_ptr = keyword, word_ptr = typed word.
+; Counts the keywords the word starts (match_count) and keeps the first one (first_match, gInputCompletionPtr).
+; A word that is a whole keyword replaces the others. Returns Z=1 in that case.
+CheckKeyword
+.(
+    jsr KeywordCompare
+    bcc checked                     ; The word does not start this keyword (Z=0)
+    php
+    bne count                       ; Only the start of the keyword
+    sta match_count                 ; The whole keyword (A=0): forget the other candidates
+count
+    inc match_count
+    ldy match_count
+    dey
+    bne skip                        ; Not the first candidate
+    stx first_match
+    lda keyword_ptr+0
+    sta _gInputCompletionPtr+0
+    lda keyword_ptr+1
+    sta _gInputCompletionPtr+1
+skip
+    plp                             ; Z=1 for a whole keyword
+checked
+    rts
 .)
 
 
-// Fill param0.ptr=first;param1.ptr=second; first, result is in Z
-_KeywordCompare
+; word_ptr = typed word, keyword_ptr = keyword (a space or a zero ends them, letter case and accents are ignored).
+; Returns C=1 when the word is the start of the keyword, and then Z=1 when it is the whole keyword.
+; Keeps X.
+KeywordCompare
 .(
     ldy #0
 loop_character  
-    lda (_param0),y
+    lda (word_ptr),y
     jsr ConvertChar
-    sta _param2+0
+    sta typed_char
+    beq end_of_word
 
-    lda (_param1),y
+    lda (keyword_ptr),y
     jsr ConvertChar
 
-    cmp _param2+0
-    bne compare_done     ; Z=0 (no match)
-
-    lda _param2+0
-    beq compare_done     ; Z=1 (match - null terminator)
+    cmp typed_char
+    bne different                   ; Z=0
 
     iny
     bne loop_character
 
-compare_done
+end_of_word
+    lda (keyword_ptr),y
+    jsr ConvertChar                 ; Z=1 when the keyword ends here too
+    sec
     rts
+
+different
+    clc
+    rts
+.)
 .)
 
 
@@ -2638,11 +2713,18 @@ compare_done
 // MARK:AskInput
 _AskInput
 .(
+message_ptr     = _param0   ; @ptr16 Message to print (gInputMessage)
+message_color   = _param1   ; Color code written in front of the message
+words_color     = tmp0+0    ; Color code of the words already typed
+typing_color    = tmp0+1    ; Color code of the word being typed
+
     jsr _ResetInput             ; Also clears gInputDone
 
 main_loop
     lda _gInputDone
     bne done_and_quit
+
+    jsr _ParseInputBuffer           ; Also sets the color of the word being typed
 
     ; if (gAskQuestion)
     lda _gAskQuestion
@@ -2664,11 +2746,11 @@ save_loop
 
     ; PrintStatusMessage(2, gInputMessage)
     lda _gInputMessage+0
-    sta _param0+0
+    sta message_ptr+0
     lda _gInputMessage+1
-    sta _param0+1
+    sta message_ptr+1
     lda #2
-    sta _param1
+    sta message_color
     jsr _PrintStatusMessageAsm
 
 skip_save_message
@@ -2692,34 +2774,43 @@ done_and_quit
 callback_ok
     ; InputCheckKey()
     jsr _InputCheckKey
+    jsr render_input
+    beq check_key                   ; Always branches (render_input ends with Z=1)
 
+render_input
     ; --- Render input line (replaces sprintf) ---
-    ; sprintf(gStatusMessageLocation+40+1,"%c>%s%c ",
-    ;         gInputErrorCounter?1:2,gInputBuffer, ((VblCounter&32)||(gInputKey==KEY_RETURN))?32:32|128);
-    ; tmp0 = gStatusMessageLocation + 41 (start of input line, position 1)
-    ldy #41                          ; We start on the second line from the prompt location
-
-    ; Write color code: red (1) if error, green (2) otherwise
-    lda #2                    ; Default to Green
-    ldx _gInputErrorCounter
+    ; Color codes: the words already typed are valid, the word being typed has its own state,
+    ; and the whole line is invalid while an error shows. Each one is written once, so the line never flickers.
+    ldx #e_INPUT_WORD_VALID
+    lda _gInputWordColor
+    ldy _gInputErrorCounter
     beq write_color
-    lsr                       ; 2 >> 1 = 1 (Red)
+    ldx #e_INPUT_WORD_INVALID
+    txa
 write_color
-    sta (_gStatusMessageLocation),y
+    stx words_color
+    sta typing_color
     
-    lda #">"
-    iny
-    sta (_gStatusMessageLocation),y     ; Write ">"
-
-    ; Copy gInputBuffer characters
+    ; Copy gInputBuffer characters, each word starting with its color code (in the space before it),
+    ; from position 1 of the second line from the prompt location
+    ldy #40
     ldx #0
+    beq color_code                 ; Always branches
 copy_input
-    iny
     lda _gInputBuffer,x
     beq write_cursor
-    sta (_gStatusMessageLocation),y
     inx
-    bne copy_input                  ; Always branches (buffer < 256)
+    cmp #" "
+    bne write_character
+color_code
+    lda words_color
+    cpx _gInputWordStart
+    bne write_character
+    lda typing_color
+write_character
+    iny
+    sta (_gStatusMessageLocation),y
+    bne copy_input                  ; Always branches (characters and color codes are not zero)
 
 write_cursor   
     lda #32                        ; Start with space
@@ -2731,12 +2822,33 @@ write_cursor
 cursor_visible    
     ora #32+128                    ; Set video inverse to show the cursor
 print_cursor
-    sta (_gStatusMessageLocation),y  ; Cursor: space (32) if VblCounter&32 or KEY_RETURN, else inverse space (160)
     iny
-    
-    lda #32
-    sta (_gStatusMessageLocation),y ; Trailing space (cleans up after character delete)
+    sta (_gStatusMessageLocation),y  ; Cursor: space (32) if VblCounter&32 or KEY_RETURN, else inverse space (160)
 
+    ; While an error in the action shows, "Try HELP" follows the cursor
+    lda _gInputErrorCounter
+    beq clear_line
+    lda _gInputErrorHint
+    beq clear_line
+    ldx #0
+copy_hint
+    lda _gTextTryHelp,x
+    beq clear_line
+    iny
+    sta (_gStatusMessageLocation),y
+    inx
+    bne copy_hint
+
+clear_line
+    lda #32                         ; Spaces to the end of the line (clean up after a delete, or the hint)
+clear_line_loop
+    iny
+    sta (_gStatusMessageLocation),y
+    cpy #79
+    bcc clear_line_loop
+    rts
+
+check_key
     jsr _WaitIRQ
 
     lda _gInputKey                  ; switch (gInputKey)
@@ -2767,10 +2879,19 @@ handle_arrow
 
 handle_return
     ; if (ValidateInputReturn() || (gWordCount==0 && gInputAcceptsEmpty))
+    lda _gInputBufferPos            ; Length of the line as typed...
+    pha
     jsr _ValidateInputReturn
-    txa
-    bne valid_input
+    pla
+    cpx #0
+    beq check_empty
+    cmp _gInputBufferPos            ; ...is longer when RETURN completed the last word
+    beq valid_input
+    jsr render_input                ; Then the line is shown with the completed word...
+    jsr _ShortWait                  ; ...before it runs
+    jmp valid_input
 
+check_empty
     ; OR condition
     lda _gWordCount
     bne invalid_input

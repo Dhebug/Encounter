@@ -41,6 +41,8 @@
 // VIA timer 1 latch value for the kernel's 200hz IRQ (the 50hz tasks run on every 4th IRQ)
 #define IRQ_TIMER_200HZ   (19966/4)
 
+//#define TESTING_MODE         // Comment out to play normally (requires "game_tests.c")
+//#define TESTING_MIXTAPE      // Comment out to play normally
 //#define TESTING_MONKEY_KING  // Comment out to play normally
 //#define DISABLE_FADES        // Comment out to enable the fancy fades
 //#define FORCE_JOYSTICK JOYSTICK_INTERFACE_IJK  // Comment out to use the normal settings system

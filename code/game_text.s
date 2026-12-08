@@ -38,6 +38,7 @@ _gTextCanSee                .byt "Je vois ",0
 _gTextAnd                   .byt " et",0
 _gTextScore                 .byt 5,"Score: %d",0
 _gTextCarryInWhat           .byt "Transporter dans quoi ?",0
+_gTextTryHelp               .byt 3,"- Essayez 'AIDE' -",0
 _gTextUseShiftToHighlight   .byt TEXT_CRLF,TEXT_CRLF
                             .byt "Sélection par menu:",3,"ESPACE",7,"ou",3,"bouton",TEXT_CRLF
                             .byt "Déplacements:",3,"Flèches",7,"ou",3,"manette",TEXT_CRLF
@@ -51,6 +52,7 @@ _gTextCanSee                .byt "Jeg ser ",0
 _gTextAnd                   .byt " og",0
 _gTextScore                 .byt 5,"Poeng: %d",0
 _gTextCarryInWhat           .byt "Bær det i hva?",0
+_gTextTryHelp               .byt 3,"- Prøv  'HJELP' -",0
 _gTextUseShiftToHighlight   .byt TEXT_CRLF,TEXT_CRLF
                             .byt "Menyvalg:",3,"MELLOMROM",7,"eller",3,"knappen",TEXT_CRLF
                             .byt "Bevegelse:",3,"Piltaster",7,"eller",3,"styrespak",TEXT_CRLF
@@ -63,6 +65,7 @@ _gTextCanSee                .byt "I can see ",0
 _gTextAnd                   .byt " and",0
 _gTextScore                 .byt 5,"Score: %d",0
 _gTextCarryInWhat           .byt "Carry it in what?",0
+_gTextTryHelp               .byt 3,"- Try 'HELP' -",0
 _gTextUseShiftToHighlight   .byt TEXT_CRLF,TEXT_CRLF,
                             .byt "Keywords selection menu:",3,"SPACE",7,"or",3,"fire",TEXT_CRLF
                             ;.byt "Movement:",3,"Arrow keys",7,"or",3,"joystick",TEXT_CRLF

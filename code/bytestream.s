@@ -1224,7 +1224,7 @@ _Adjust_gStreamNextPtr
 _PrintStatusMessageNextLineAsm
 .(
 message_ptr     = _param0   ; @ptr16 Message to print (a zero ends it)
-message_color   = _param1   ; Colour code written in front of the message
+message_color   = _param1   ; Color code written in front of the message
 line_ptr        = tmp0      ; @ptr16 Screen line the message goes on
 second_line_ptr = tmp1      ; @ptr16 Also written: the same line, except for double height (_PrintDoubleHeightMessage)
 

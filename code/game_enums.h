@@ -210,6 +210,15 @@ typedef enum
 	e_WORD_SKIP                  = 149  // Special command to modify the behavior of the system
 } word_id;
 
+// State of the word being typed (gInputWordColor): each value is also the ink color it is shown in,
+// and _ParseInputBuffer computes it as the number of matching keywords + 1
+typedef enum
+{
+	e_INPUT_WORD_INVALID    = 1,    // Red: no keyword starts with it
+	e_INPUT_WORD_VALID      = 2,    // Green: a whole keyword, or the start of only one
+	e_INPUT_WORD_INCOMPLETE = 3     // Yellow: nothing typed yet, or the start of several keywords
+} input_word_state;
+
 // Flags for the items
 typedef enum
 {
