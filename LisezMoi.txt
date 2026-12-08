@@ -1,20 +1,20 @@
 =======================================
-              Encounter HD
-   un jeu d'aventure Oric 'moderne'
+              Encounter
+        A 8-Bit Noir Adventure
 =======================================
 
-Le jeu est préconfiguré avec un émulateur pour Windows appelé Oricutron (voir https://github.com/pete-gordon/oricutron")
+Le jeu est préconfiguré avec un émulateur pour Windows appelé Oricutron (voir https://github.com/pete-gordon/oricutron)
 Vous pouvez appuyer sur F1 à tout moment pour accéder aux paramètres de l'émulateur (comme le mode vidéo, la configuration clavier, etc.).
 
 == Liens ==
 Page d'accueil du jeu: https://encounter.defence-force.org
 Manuel utilisateur:    https://defence-force.org/index.php?page=games&game=encounter&type=manual
-Boutique Steam:        https://store.steampowered.com/app/3319780/Encounter/
+Boutique Steam:        https://store.steampowered.com/app/3319780/Encounter_A_8Bit_Noir_Adventure/
 Boutique Itch.io:      https://defenceforce.itch.io/encounter
 
 
 == Introduction ==
-Encounter HD est une réinvention d'une aventure textuelle sortie sur cassette par Severn Software en 1983 pour l'Oric.
+Encounter est une réinvention d'une aventure textuelle sortie sur cassette par Severn Software en 1983 pour l'Oric.
 Cette nouvelle version montre ce que l'utilisation d'une disquette, une quantité insensée de temps de développement, une connaissance complète du système aussi bien matériel que logiciel, et 40 ans d'expérience peuvent permettre.
 
 Pour ceux d'entre vous qui ne savent pas ce qu'est un Oric, c'est une machine sortie en Angleterre vers 1983, avec les spécifications typiques d'une machine 8 bits à bas coût de l'époque :
@@ -25,9 +25,12 @@ Pour ceux d'entre vous qui ne savent pas ce qu'est un Oric, c'est une machine so
 
 et c'est à peu près tout : Pas de sprites, pas de blitter, pas de vsync, pas de double buffering, pas de dma
 
-En ajoutant un lecteur de disquettes au système, vous obtenez 16 Ko de RAM supplémentaires, plus évidemment le stockage sur disquette lui-même, qui dans ce cas sont des disquettes de 3" avec une capacité de stockage de 360 Ko (2 faces, 42 pistes, 17 secteurs par piste, 256 octets par secteur)
+En ajoutant un lecteur de disquettes au système, vous obtenez 16 Ko de RAM supplémentaires, plus évidemment le stockage sur disquette lui-même, qui dans ce cas sont des disquettes de 3", formatées par le jeu avec 2 faces, 42 pistes et 18 secteurs de 256 octets par piste (378 Ko)
 
-Si vous avez un véritable ordinateur Oric, vous pouvez trouver le jeu Oric réel (en format .DSK) dans le sous-dossier "Game"
+Si vous avez un véritable ordinateur Oric, vous trouverez le jeu Oric lui-même dans le sous-dossier "Game" :
+- Une disquette par langue : anglais (EN), français (FR) et norvégien (NO)
+- Chacune en version 50 Hz et 60 Hz : utilisez la version 50 Hz si votre téléviseur ou votre moniteur n'accepte pas un signal 60 Hz
+- Au format .DSK, plus des fichiers .HFE et .IMD pour les émulateurs de lecteur de disquettes et les outils d'écriture de disquettes
 
 
 == Changements de conception du jeu ==
@@ -36,17 +39,29 @@ Le jeu original était globalement correct, mais pour diverses raisons, il avait
 - Il y avait quelques combinaisons d'objets qui semblaient avoir été prévues par les concepteurs mais qui n'étaient que partiellement implémentées.
 - En raison de l'écriture en BASIC, il n'y avait pas d'horloge en temps réel disponible, ils devaient donc se fier à un nombre d'actions que vous pouviez effectuer.
 - Il n'y avait pas de graphismes (même pas une image de titre) et pas d'audio (à part quelques appels aux commandes BASIC SHOOT et EXPLODE)
+
 Pour adapter le jeu à un public plus moderne, j'ai corrigé ces problèmes et ajouté évidemment une quantité significative de graphismes, d'audio, d'animations, de transitions... mais aussi ajouté quelques moyens alternatifs pour passer certains obstacles.
 
 Le jeu original vous obligeait à utiliser la force létale pour passer certains obstacles, cette nouvelle version les supporte toujours, mais vous pouvez maintenant trouver quelques moyens alternatifs pour résoudre le problème sans avoir à tuer quoi que ce soit ou qui que ce soit.
 
 
+== Paramètres ==
+Le menu des paramètres se trouve sur l'écran affiché au démarrage du jeu :
+- Choix du clavier : QWERTY, AZERTY (Français) ou QWERTZ (Allemand)
+- Interface joystick : Flèches+Espace, IJK/Stingy/Egoist, PASE/Altai/Mageco, Telestrat/Twilighte, OPEL ou Dk'Tronics
+- Audio : Silencieux, Effets seulement, Musique seulement, ou Musique et effets
+
+HAUT et BAS choisissent un paramètre, GAUCHE et DROITE le modifient, ESPACE ou ENTRÉE lance le jeu. Les paramètres sont sauvegardés sur la disquette.
+
+
 == Vocabulaire ==
-Le jeu n'essaie pas d'avoir le parser de texte le plus avancé connu de l'humanité, il est plutôt proche d'une aventure point'n click comme Day of the Tentacle ou Zac Mc Krakken où vous n'avez que quelques mots que vous utilisez en combinaison pour obtenir ce que vous voulez.
+Le jeu n'essaie pas d'avoir le parser de texte le plus avancé connu de l'humanité, il est plutôt proche d'une aventure point'n click comme Day of the Tentacle ou Zak McKracken où vous n'avez que quelques mots que vous utilisez en combinaison pour obtenir ce que vous voulez.
 
-Vous êtes encouragé à consulter le manuel utilisateur en ligne pour une documentation plus complète (https://defence-force.org/index.php?page=games&game=encounter&type=manual") mais voici une version courte.
+Le jeu vous laisse le choix : soit taper les commandes entièrement, lettre par lettre... soit simplement appuyer sur ESPACE (ou le bouton du joystick) sur une invite vide pour faire apparaître un menu de sélection où il suffit de choisir un mot avec les touches fléchées, puis espace ou entrée pour valider.
 
-Voici la liste de vocabulaire :
+Pendant la saisie, le mot change de couleur : jaune tant qu'il peut encore correspondre à plusieurs mots, vert dès que le jeu sait de quel mot il s'agit, et ESPACE ou ENTRÉE le complète alors pour vous. Les lettres qui ne peuvent commencer aucun mot connu sont refusées, et si l'action elle-même est incorrecte, le jeu vous suggère d'essayer AIDE.
+
+Vous êtes encouragé à consulter le manuel utilisateur en ligne pour une documentation plus complète (https://defence-force.org/index.php?page=games&game=encounter&type=manual) mais voici une version courte.
 
 Directions :
 - N pour aller au nord
@@ -64,29 +79,31 @@ Lié aux objets :
 - OUVRE et FERME pour ouvrir ou fermer des objets tels que des conteneurs, des fenêtres, des portes, des rideaux, etc.
 - UTILISE pour activer certains types d'objets
 - LIS pour lire des objets tels que des livres, des recettes, des notes, des journaux, des magazines, ...
-- REGARDE, EXAMINE ou INSPECTE pour vérifier des éléments spécifiques pour des indices ou des détails
-- COMBINE est suivi de deux objets qui seront assemblés pour créer un nouvel objet, comme par exemple COMBINER GÂTEAU BOUGIES pour créer un gâteau d'anniversaire
+- REGARDE, EXAMINE, INSPECTE ou X pour vérifier des éléments spécifiques pour des indices ou des détails
+- LANCE pour lancer un objet
+- COMBINE est suivi de deux objets qui seront assemblés pour créer un nouvel objet, comme par exemple COMBINE GATEAU BOUGIES pour créer un gâteau d'anniversaire
 - CHERCHE ou FOUILLE pour regarder à l'intérieur d'un conteneur ou vérifier le corps d'une personne pour des objets
 
 Note : Pour simplifier la vie du joueur, appuyer sur la touche SHIFT affichera en vidéo inversée tous les mots-clés importants sur les objets de la scène et l'inventaire, donc si vous vous demandez si vous devez taper "gâteau d'anniversaire" ou "gâteau", appuyez simplement sur SHIFT et vous verrez quel mot est important.
 
-Note #2 : Appuyer sur CTRL+SUPPRESSION ARRIERE effacera le champ de saisie (ou bien CTRL+DEL si vous utilisez un vrai clavier Oric)
+Note #2 : Quand la liste des choses présentes dans la scène ne tient pas à l'écran, SHIFT+HAUT et SHIFT+BAS la font défiler.
+
+Note #3 : Appuyer sur CTRL+SUPPRESSION ARRIERE effacera un mot (ou bien CTRL+DEL si vous utilisez un vrai clavier Oric)
 
 Commandes méta :
-- QUITTE pour quitter le jeu
-- AIDE pour afficher une liste de toutes les commandes connues
-- PAUSE pour arrêter le chronomètre jusqu'à ce qu'une touche soit pressée
+- AIDE ou PAUSE (ou la touche ESCAPE) pour arrêter le chronomètre et afficher la liste de toutes les commandes connues
+- QUITTE pour abandonner la partie (une confirmation vous sera demandée)
 
 
 == Limite de temps ==
 Vous n'avez que deux heures (heures de jeu) pour terminer la mission. Le jeu vous notifiera à mi-chemin, donc vous ne devriez pas être surpris par la rapidité avec laquelle le temps passe !
 Le temps passe à un rythme normal d'une seconde par seconde, mais lors de l'exécution d'actions ou du déplacement de scène en scène, plus de temps est écoulé pour simuler le temps pris pour faire les choses.
 
-En atteignant une condition de game over, le temps restant sera ajouté à votre score sous forme de points bonus
+Si vous résolvez l'affaire, le temps restant sera ajouté à votre score sous forme de points bonus.
 
 
 == Succès ==
-Il y a 48 succès possibles dans le jeu, certains sont dans le jeu lui-même, d'autres sont plus "méta".
+Il y a 50 succès possibles dans le jeu, certains sont dans le jeu lui-même, d'autres sont plus "méta".
 
 Il n'est pas possible de collecter tous les succès en une seule partie, il est donc prévu que vous deviez jouer au jeu plusieurs fois pour tous les collecter, mais grâce à la durée de jeu relativement courte, cela ne devrait pas détruire votre vie sociale !
 
@@ -96,4 +113,8 @@ Si vous jouez sur Steam, le lanceur essaiera de synchroniser les succès du jeu 
 == Score ==
 Le jeu est généreux dans la façon dont il attribue des points. Pratiquement toute petite action vous donne des points, plus elle est créative ou compliquée, plus vous obtenez de points !
 
-Vous pouvez également perdre des points en rencontrant certaines conditions de perte.
+Vous perdez aussi des points quand la partie se termine mal : 1800 points si vous êtes tué ou si le temps est écoulé, 3600 points si vous abandonnez avec QUITTE.
+
+Si vous avez trouvé le jeu Monkey King et que vous y avez joué, votre meilleur score dans ce jeu est ajouté à votre score final.
+
+Les meilleurs scores sont sauvegardés sur la disquette, avec le nom que vous entrez à la fin de la partie.

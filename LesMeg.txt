@@ -1,0 +1,123 @@
+=======================================
+              Encounter
+        A 8-Bit Noir Adventure
+=======================================
+
+Dette er et ferdig oppsett med en Windows-emulator som heter Oricutron (se https://github.com/pete-gordon/oricutron)
+Du kan trykke F1 når som helst for å åpne emulatorens innstillinger (videomodus, tastaturoppsett osv.).
+
+== Lenker ==
+
+Spillets hjemmeside: https://encounter.defence-force.org
+Brukerhåndbok:       https://defence-force.org/index.php?page=games&game=encounter&type=manual
+Steam-butikken:      https://store.steampowered.com/app/3319780/Encounter_A_8Bit_Noir_Adventure/
+Itch.io-butikken:    https://defenceforce.itch.io/encounter
+
+
+== Introduksjon ==
+Encounter er en gjenoppfinnelse av et teksteventyr som Severn Software ga ut på kassett i 1983 for Oric.
+Denne nye versjonen viser hva bruk av diskett, en vanvittig mengde utviklingstid, full kjennskap til både maskinvaren og programvaren, og 40 års erfaring kan få til.
+
+For dere som ikke vet hva en Oric er: det er en maskin som kom ut i England rundt 1983, med spesifikasjoner som var typiske for en billig 8-bitsmaskin på den tiden:
+- 6502-prosessor på 1 MHz
+- 48 KB RAM
+- 240x224 skjermoppløsning med en fast palett på 8 farger (rød, grønn, blå, gul, cyan, magenta, svart, hvit)
+- AY-3-8912 lydbrikke med tre kanaler firkantbølge
+
+og det er omtrent alt: ingen sprites, ingen blitter, ingen vsync, ingen dobbeltbuffring, ingen DMA
+
+Ved å koble en diskettstasjon til maskinen får du 16 KB RAM i tillegg, og selvsagt selve disketten, som her er en 3-tommer som spillet formaterer med 2 sider, 42 spor og 18 sektorer på 256 byte per spor (378 KB)
+
+Har du en ekte Oric-maskin, finner du selve Oric-spillet i undermappen "Game":
+- Én diskett per språk: engelsk (EN), fransk (FR) og norsk (NO)
+- Hver av dem i en 50 Hz- og en 60 Hz-versjon: bruk 50 Hz-versjonen hvis TV-en eller skjermen din ikke tar imot et 60 Hz-signal
+- I .DSK-format, pluss .HFE- og .IMD-filer for diskettemulatorer og verktøy som skriver ekte disketter
+
+
+== Endringer i spilldesignet ==
+Originalspillet var stort sett helt greit, men hadde av ulike grunner noen svakheter som jeg har forsøkt å rette opp i denne versjonen:
+- Det fantes et par steder der spillet drepte spilleren uten at han eller hun hadde noen mulighet til å vite at det kom til å skje; du måtte lære disse situasjonene utenat.
+- Det fantes et par kombinasjoner av gjenstander som designerne tydeligvis hadde planlagt, men som bare delvis var implementert.
+- Fordi spillet var skrevet i BASIC, fantes det ingen sanntidsklokke, så de måtte i stedet basere seg på hvor mange handlinger du kunne utføre.
+- Det fantes ingen grafikk (ikke engang et tittelbilde) og ingen lyd (bortsett fra noen kall til BASIC-kommandoene SHOOT og EXPLODE)
+
+For å tilpasse spillet til et mer moderne publikum har jeg rettet dette, og selvsagt lagt til en betydelig mengde grafikk, lyd, animasjoner og overganger... men også lagt til noen alternative måter å komme forbi enkelte hindringer på.
+
+Originalspillet tvang deg til å bruke dødelig makt for å komme forbi noen av hindringene. Den nye versjonen støtter fortsatt dette, men du kan nå finne et par alternative måter å løse problemet på uten å måtte drepe noe eller noen.
+
+
+== Innstillinger ==
+Innstillingsmenyen ligger på skjermen som vises når spillet starter:
+- Tastaturlayout: QWERTY, AZERTY (fransk) eller QWERTZ (tysk)
+- Styrespaktype: Piltaster+Mellomrom, IJK/Stingy/Egoist, PASE/Altai/Mageco, Telestrat/Twilighte, OPEL eller Dk'Tronics
+- Lyd: Stille, Bare effekter, Bare musikk, eller Musikk & effekter
+
+OPP og NED velger en innstilling, VENSTRE og HØYRE endrer den, MELLOMROM eller ENTER starter spillet. Innstillingene lagres på disketten.
+
+
+== Ordforråd ==
+Spillet forsøker ikke å ha den mest avanserte tekstparseren menneskeheten kjenner. Det ligner mer på et point'n click-eventyr som Day of the Tentacle eller Zak McKracken, der du bare har noen få ord som du bruker i kombinasjon for å oppnå det du vil.
+
+Du kan velge om du vil skrive hele kommandoer bokstav for bokstav... eller bare trykke MELLOMROM (eller knappen på styrespaken) på en tom kommandolinje for å få opp en meny der du velger et ord med piltastene og bekrefter med mellomrom eller enter.
+
+Mens du skriver, skifter ordet farge: gult så lenge det fortsatt kan være flere ord, grønt så snart spillet vet hvilket ord du mener, og da fullfører MELLOMROM eller ENTER ordet for deg. Bokstaver som ikke kan starte noe kjent ord, blir avvist, og er selve handlingen feil, foreslår spillet at du prøver HJELP.
+
+Du oppfordres til å lese brukerhåndboken på nett for mer utførlig dokumentasjon (https://defence-force.org/index.php?page=games&game=encounter&type=manual), men her er kortversjonen.
+
+Retninger:
+- N for å gå nord
+- S for å gå sør
+- E for å gå øst
+- W for å gå vest
+- U for å gå opp
+- D for å gå ned
+
+Merk at retningsbokstavene er de engelske. Oric-tastaturet har ingen norske tegn, så ØST for øst måtte blitt skrevet OST, som betyr noe helt annet. Av samme grunn skrives åpne som APNE, uten Å.
+
+Du kan også bruke piltastene for å bevege deg i de fire retningene, og med CTRL kan du i tillegg gå OPP og NED der det er mulig.
+
+Gjenstander:
+- TA eller HENT for å legge en gjenstand i sekken
+- SLIPP eller LEGG for å legge fra deg en gjenstand der du står
+- APNE og LUKK for å åpne eller lukke ting som beholdere, vinduer, dører, gardiner osv.
+- BRUK for å ta i bruk visse typer gjenstander
+- LES for å lese ting som bøker, oppskrifter, notater, aviser, blader, ...
+- SE, SJEKK, GRANSK eller X for å undersøke noe nærmere etter spor eller detaljer
+- KAST for å kaste en gjenstand
+- KOMBINER eller BLAND følges av to gjenstander som settes sammen til en ny, for eksempel KOMBINER KAKE LYS for å lage en bursdagskake
+- LET eller RANSAK for å se inni en beholder eller undersøke en person for gjenstander
+
+Merk: For å gjøre livet enklere for spilleren viser SHIFT-tasten alle de viktige nøkkelordene på gjenstandene i scenen og i sekken med omvendt video. Lurer du på om du skal skrive "bursdagskake" eller "kake", trykk SHIFT, og du ser hvilket ord som betyr noe.
+
+Merk 2: Når listen over det som finnes i scenen ikke får plass på skjermen, blar SHIFT+OPP og SHIFT+NED i den.
+
+Merk 3: CTRL+RUBB UT sletter et ord (CTRL+DEL hvis du bruker et ekte Oric-tastatur)
+
+Metakommandoer:
+- HJELP eller PAUSE (eller ESCAPE-tasten) for å stoppe klokken og vise en liste over alle kjente kommandoer
+- AVSLUTT for å gi opp spillet (du blir bedt om å bekrefte)
+
+
+== Tidsgrense ==
+Du har bare to timer (spilltimer) på å fullføre oppdraget. Spillet varsler deg når halve tiden er gått, så du skal ikke bli overrasket over hvor fort tiden går!
+Tiden går normalt med ett sekund per sekund, men når du utfører handlinger eller går fra scene til scene, trekkes det fra mer tid for å gjenspeile hvor lang tid ting tar.
+
+Løser du saken, legges den gjenstående tiden til poengsummen din som bonuspoeng.
+
+
+== Prestasjoner ==
+Det finnes 50 mulige prestasjoner i spillet. Noen ligger inne i selve spillet, andre er mer meta.
+
+Det er ikke mulig å samle alle prestasjonene i ett gjennomspill, så det er meningen at du må spille spillet flere ganger for å få alle. Men siden spillet er relativt kort, bør ikke det ødelegge det sosiale livet ditt!
+
+Spiller du på Steam, vil oppstarteren forsøke å synkronisere prestasjonene i spillet med Steam-kontoen din.
+
+
+== Poeng ==
+Spillet er rundhåndet med poeng. Nesten alle små handlinger gir deg poeng, og jo mer kreative eller kompliserte de er, jo mer poeng!
+
+Du mister også poeng når spillet ender dårlig: 1800 poeng hvis du blir drept eller tiden renner ut, 3600 poeng hvis du gir opp med AVSLUTT.
+
+Har du funnet Monkey King-spillet og spilt det, legges din beste poengsum der til den endelige poengsummen din.
+
+De beste poengsummene lagres på disketten, sammen med navnet du skriver inn på slutten av spillet.
