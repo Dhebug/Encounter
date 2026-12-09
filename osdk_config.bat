@@ -50,10 +50,11 @@
 :: 1.3.1 - Quite a few changes resulting of the game tests and review by YagmanX and MattBrush
 :: 1.4.0 - Optimizations, visible in-game objects, new interactions
 :: 1.5.0 - Back to market bug fix and OSDK 2.0 refactoring
+:: 1.6.0 - Playable mix tape, auto-completing parser
 ::
 ::SET OSDK=D:\Git\osdk-compiler\osdk\main\Osdk\_final_
 
-SET VERSION=1.5.0
+SET VERSION=1.6.0
 SET BASENAME=EncounterHD
 
 :: Disk geometry parameters: These are passed to the floppy builder and will impact the floppy disk format.

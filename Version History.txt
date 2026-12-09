@@ -441,7 +441,7 @@
 - Internal: Updated the loader system to use direct linkage (imported from Cybernova)
 - Internal: The project has been adapted to use the OSDK 2.0 toolchain
 
-1.x.x
+1.6.0
 - Bug Fix: The "Press Escape or use <-> to navigate" should not block the attract mode anymore
 - Improvement: There is now a tape deck in the house, it can be used to play the mixtape!
 - Improvement: The parser now supports pressing space to auto-complete a partial word when it turns green
